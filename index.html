@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenMark — Open-source 3D printing</title>
+<meta name="description" content="OpenMark: open-source firmware, controller and slicer for 3D printers.">
+<style>
+  :root {
+    --bg: #080D12;
+    --fg: #F7FAFC;
+    --accent: #16C6D5;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem 1rem;
+  }
+  .logo { width: 220px; max-width: 60vw; height: auto; }
+  h1 { font-size: 1.6rem; font-weight: 600; letter-spacing: 0.35em; margin-top: 1.5rem; text-transform: uppercase; }
+  p.tagline { color: var(--fg); opacity: 0.75; margin-top: 0.75rem; max-width: 34rem; line-height: 1.5; }
+  nav { margin-top: 2.5rem; }
+  nav a {
+    display: inline-block;
+    color: var(--fg);
+    text-decoration: none;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    padding: 0.6rem 1.4rem;
+    margin: 0.4rem;
+    font-size: 0.95rem;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  nav a:hover { background: var(--accent); color: var(--bg); }
+  footer { margin-top: 3rem; font-size: 0.8rem; opacity: 0.5; }
+  footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+  <img class="logo" src="assets/logo.svg" alt="OpenMark logo">
+  <h1>OpenMark</h1>
+  <p class="tagline">Open-source firmware, controller and slicer for 3D printers. Hardware, machine code and toolchain — all in the open.</p>
+  <nav>
+    <a href="https://github.com/OpenMarkProject">GitHub&nbsp;org</a>
+    <a href="https://github.com/OpenMarkProject/openmark-slicer">Slicer</a>
+    <a href="https://github.com/OpenMarkProject/openmark-firmware">Firmware</a>
+  </nav>
+  <footer>
+    <a href="https://github.com/OpenMarkProject/OpenMarkProject.github.io">Source of this site</a>
+  </footer>
+</body>
+</html>
