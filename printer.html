@@ -6,14 +6,14 @@
 <title>Printer image &amp; install — OpenMark</title>
 <meta name="description" content="Install the OpenMark printer image: what it contains, how to flash it, first boot, accessing the touch UI and API, and how to roll back.">
 <meta name="theme-color" content="#080D12">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="34" height="23"><span>OpenMark</span></a>
+    <a class="brand" href="index.html"><img class="brand-mark" src="assets/logo-mark.svg" alt="" width="44" height="46"><img class="brand-name" src="assets/logo-name.svg" alt="OpenMark" width="114" height="27"></a>
     <nav class="site-nav" aria-label="Main">
       <a href="index.html">Home</a>
       <a href="slicer.html">Slicer</a>
@@ -30,8 +30,8 @@
   <section class="page-hero">
     <div class="wrap">
       <div class="breadcrumb"><a href="index.html">Home</a> / Printer image</div>
-      <h1>OpenMark printer image</h1>
-      <p class="lead">A complete bootable image for the Mark Two's BeagleBone host. It replaces the stock Matterhorn UI and netprint services with the OpenMark controller, HTTP API and 480&times;272 touch UI &mdash; while keeping the printer's low-level serial firmware path intact.</p>
+      <h1><span class="om">Open<span class="om-mark">Mark</span></span> printer image</h1>
+      <p class="lead">A complete bootable image for the Mark Two's BeagleBone host. It replaces the stock Matterhorn UI and netprint services with the <span class="om">Open<span class="om-mark">Mark</span></span> controller, HTTP API and 480&times;272 touch UI &mdash; while keeping the printer's low-level serial firmware path intact.</p>
     </div>
   </section>
 
@@ -52,7 +52,7 @@
       <div class="doc-body">
         <h2 id="overview">Overview</h2>
         <div class="badge-row"><span class="pill">Bootable eMMC image</span><span class="pill">3.56 GiB raw image</span><span class="pill">Controller + Touch UI</span></div>
-        <p>The OpenMark printer image is a full-disk dd image of the printer's host storage. It keeps the existing Linux kernel and boot layout, replaces the user-space services that drive the printer, and boots straight into the OpenMark stack.</p>
+        <p>The <span class="om">Open<span class="om-mark">Mark</span></span> printer image is a full-disk dd image of the printer's host storage. It keeps the existing Linux kernel and boot layout, replaces the user-space services that drive the printer, and boots straight into the <span class="om">Open<span class="om-mark">Mark</span></span> stack.</p>
         <dl class="kv">
           <dt>Image size</dt><dd>3,825,205,248 bytes (3.56 GiB), raw disk image</dd>
           <dt>Partitions</dt><dd>MBR disk (<code>0x69c6e889</code>): p1 ext4 root filesystem (<code>BEAGLEBONE</code>, ~2.7 GiB), p2 FAT32 data partition (<code>MARKFORGED</code>, ~895 MiB)</dd>
@@ -64,11 +64,11 @@
         <h2 id="inside">What's inside</h2>
         <div class="grid grid-2">
           <div class="card">
-            <h3>OpenMark controller</h3>
+            <h3><span class="om">Open<span class="om-mark">Mark</span></span> controller</h3>
             <p>A Python 3.11 daemon on the bundled ARM hard-float runtime. It owns the serial port, queues and streams jobs, tracks temperatures, position and faults, and serves the HTTP API and static touch UI.</p>
           </div>
           <div class="card">
-            <h3>OpenMark touch UI</h3>
+            <h3><span class="om">Open<span class="om-mark">Mark</span></span> touch UI</h3>
             <p>A dependency-free SPA served at <code>/ui/</code> and displayed full-screen on the printer's 480&times;272 panel through the stock kiosk runtime.</p>
           </div>
           <div class="card">
@@ -120,7 +120,7 @@ sync</code></pre>
           <figcaption>Boot splash: held on screen until the controller reports a connected serial link.</figcaption>
         </figure>
         <ol class="steps">
-          <li><strong>The splash appears.</strong> The panel shows the OpenMark logo with &ldquo;OpenMark connecting&hellip;&rdquo;. It stays up while the controller opens the serial link to the printer.</li>
+          <li><strong>The splash appears.</strong> The panel shows the <span class="om">Open<span class="om-mark">Mark</span></span> logo with &ldquo;<span class="om">Open<span class="om-mark">Mark</span></span> connecting&hellip;&rdquo;. It stays up while the controller opens the serial link to the printer.</li>
           <li><strong>Home screen fades in.</strong> Once the controller reports <code>serial.connected</code>, the splash fades out and the Home screen takes over. The green status dots in the top bar indicate the controller link and serial link.</li>
           <li><strong>Confirm from your computer.</strong> On the same network, check the controller health endpoint:
 <pre style="margin-top:0.5rem"><code>curl http://&lt;printer-ip&gt;:8002/health          # plain-text "ok"
@@ -137,7 +137,7 @@ curl http://&lt;printer-ip&gt;:8002/api/v1/state    # jobs, serial, temperatures
           <table>
             <thead><tr><th>Address</th><th>Purpose</th></tr></thead>
             <tbody>
-              <tr><td><code>http://&lt;printer&gt;:8002/ui/</code></td><td>OpenMark touch UI (append <code>?kiosk=1</code> to hide the cursor)</td></tr>
+              <tr><td><code>http://&lt;printer&gt;:8002/ui/</code></td><td><span class="om">Open<span class="om-mark">Mark</span></span> touch UI (append <code>?kiosk=1</code> to hide the cursor)</td></tr>
               <tr><td><code>http://&lt;printer&gt;:8002/api/v1/state</code></td><td>Live controller snapshot (job, queue, serial, temperatures, position, filament)</td></tr>
               <tr><td><code>http://&lt;printer&gt;:8002/health</code></td><td>Plain-text health check used by the Slicer print host</td></tr>
               <tr><td><code>http://&lt;printer&gt;:8002/print?name=job.mfp</code></td><td>Legacy-compatible upload endpoint that auto-starts the job</td></tr>
@@ -151,10 +151,10 @@ curl http://&lt;printer-ip&gt;:8002/api/v1/state    # jobs, serial, temperatures
         <h2 id="changes">What changes on the printer</h2>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Area</th><th>After flashing OpenMark</th></tr></thead>
+            <thead><tr><th>Area</th><th>After flashing <span class="om">Open<span class="om-mark">Mark</span></span></th></tr></thead>
             <tbody>
-              <tr><td>Touch display</td><td>Stock Matterhorn is replaced by the OpenMark touch UI kiosk on the 480&times;272 panel.</td></tr>
-              <tr><td>Serial owner</td><td>The OpenMark controller owns <code>/dev/ttyO0</code> exclusively. Matterhorn and netprint are not started.</td></tr>
+              <tr><td>Touch display</td><td>Stock Matterhorn is replaced by the <span class="om">Open<span class="om-mark">Mark</span></span> touch UI kiosk on the 480&times;272 panel.</td></tr>
+              <tr><td>Serial owner</td><td>The <span class="om">Open<span class="om-mark">Mark</span></span> controller owns <code>/dev/ttyO0</code> exclusively. Matterhorn and netprint are not started.</td></tr>
               <tr><td>HTTP service</td><td>Controller listens on port <code>8002</code>; stock netprint is masked to avoid the port conflict.</td></tr>
               <tr><td>Runtime files</td><td>Created on first start under <code>/home/markforged/openmark/</code>: <code>config/</code>, <code>jobs/</code>, <code>state/</code>, <code>logs/</code>.</td></tr>
               <tr><td>SSH / console</td><td>SSH is available on port 2222 for diagnostics; dual console output to <code>ttyO0</code> is enabled. Change any default password before exposing the printer to untrusted networks.</td></tr>
@@ -177,7 +177,7 @@ rm /etc/systemd/system/multi-user.target.wants/openmark-netprint.service
 systemctl enable --now openmark-netprint</code></pre>
         <div class="callout danger">
           <strong class="title">One serial owner at a time</strong>
-          <p>Never run the OpenMark controller and stock Matterhorn at the same time: each expects exclusive ownership of <code>/dev/ttyO0</code>. The controller refuses a second owner, but stop one before starting the other.</p>
+          <p>Never run the <span class="om">Open<span class="om-mark">Mark</span></span> controller and stock Matterhorn at the same time: each expects exclusive ownership of <code>/dev/ttyO0</code>. The controller refuses a second owner, but stop one before starting the other.</p>
         </div>
         <h3>On-printer diagnostics</h3>
         <pre><code>systemctl status openmark-controller
@@ -189,7 +189,7 @@ curl -s http://127.0.0.1:8002/health</code></pre>
           <li><strong>Config problem after an edit:</strong> delete <code>/home/markforged/openmark/config/controller.json</code>; defaults are rewritten on next start.</li>
           <li><strong>Serial lock file left behind:</strong> <code>rm /home/markforged/openmark/state/serial.lock</code> (the lock is released when the process exits; only stale files need removing).</li>
           <li><strong>Controller crash-looping:</strong> check <code>journalctl -u openmark-controller</code> for the traceback; a bad config file is the usual cause.</li>
-          <li><strong>Worst case:</strong> re-flash the stock image, or the OpenMark image again from a known-good copy.</li>
+          <li><strong>Worst case:</strong> re-flash the stock image, or the <span class="om">Open<span class="om-mark">Mark</span></span> image again from a known-good copy.</li>
         </ul>
       </div>
     </div>
@@ -200,7 +200,7 @@ curl -s http://127.0.0.1:8002/health</code></pre>
   <div class="wrap">
     <div class="footer-inner">
       <div>
-        <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="20"><span>OpenMark</span></a>
+        <a class="brand" href="index.html"><img class="brand-mark" src="assets/logo-mark.svg" alt="" width="35" height="36"><img class="brand-name" src="assets/logo-name.svg" alt="OpenMark" width="88" height="21"></a>
         <p>An independent open-source slicer, controller, touch UI and printer image for the Markforged Mark Two.</p>
       </div>
       <div class="footer-links">
@@ -220,7 +220,7 @@ curl -s http://127.0.0.1:8002/health</code></pre>
         </div>
       </div>
     </div>
-    <div class="fineprint">Markforged and Mark Two are trademarks of Markforged, Inc. OpenMark is an independent project and is not affiliated with or endorsed by Markforged. Third-party components remain under their respective licenses.</div>
+    <div class="fineprint">Markforged and Mark Two are trademarks of Markforged, Inc. <span class="om">Open<span class="om-mark">Mark</span></span> is an independent project and is not affiliated with or endorsed by Markforged. Third-party components remain under their respective licenses.</div>
   </div>
 </footer>
 </body>

@@ -6,14 +6,14 @@
 <title>OpenMark Slicer — OpenMark</title>
 <meta name="description" content="OpenMark Slicer: an OrcaSlicer-based desktop slicer for the Markforged Mark Two (Windows and Linux builds) with Onyx and Carbon Fiber profiles, continuous-fibre inlay and direct .mfp upload.">
 <meta name="theme-color" content="#080D12">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="34" height="23"><span>OpenMark</span></a>
+    <a class="brand" href="index.html"><img class="brand-mark" src="assets/logo-mark.svg" alt="" width="44" height="46"><img class="brand-name" src="assets/logo-name.svg" alt="OpenMark" width="114" height="27"></a>
     <nav class="site-nav" aria-label="Main">
       <a href="index.html">Home</a>
       <a href="slicer.html" aria-current="page">Slicer</a>
@@ -30,7 +30,7 @@
   <section class="page-hero">
     <div class="wrap">
       <div class="breadcrumb"><a href="index.html">Home</a> / Slicer</div>
-      <h1>OpenMark Slicer</h1>
+      <h1><span class="om">Open<span class="om-mark">Mark</span></span> Slicer</h1>
       <p class="lead">A desktop slicer for the Markforged Mark Two, derived from OrcaSlicer. It ships with Mark Two machine, material and process profiles, generates continuous-fibre inlay toolpaths, and sends print jobs straight to the printer as <code>.mfp</code> files.</p>
     </div>
   </section>
@@ -51,7 +51,7 @@
       <div class="doc-body">
         <h2 id="overview">Overview</h2>
         <div class="badge-row"><span class="pill">Windows &amp; Linux builds</span><span class="pill">OrcaSlicer-based</span><span class="pill">Direct LAN upload</span></div>
-        <p>OpenMark Slicer is a branded fork of OrcaSlicer configured for the Mark Two. Public releases include compiled builds for Windows and Linux, with no macOS build. On Windows, setup installs <code>OpenMarkSlicer.exe</code> and an <strong>OpenMark Slicer</strong> desktop shortcut. Everything runs locally &mdash; no cloud account, no Eiger connection.</p>
+        <p><span class="om">Open<span class="om-mark">Mark</span></span> Slicer is a branded fork of OrcaSlicer configured for the Mark Two. Public releases include compiled builds for Windows and Linux, with no macOS build. On Windows, setup installs <code>OpenMarkSlicer.exe</code> and an <strong><span class="om">Open<span class="om-mark">Mark</span></span> Slicer</strong> desktop shortcut. Everything runs locally &mdash; no cloud account, no Eiger connection.</p>
         <ul class="checks">
           <li><strong>Mark Two profiles</strong> &mdash; <code>Mark Two 0.4 nozzle</code> machine, <code>Onyx (Markforged)</code> and <code>Carbon Fiber (Markforged)</code> materials, <code>Mark Two 0.20mm Onyx</code> process.</li>
           <li><strong>Fibre inlay</strong> &mdash; concentric continuous-fibre rings inside the outer walls, with alternating or isotropic layer modes.</li>
@@ -86,14 +86,14 @@
         <ol class="steps">
           <li><strong>Download the Windows build</strong> from the <a href="downloads.html">Downloads page</a>. It links to the public releases repository; pick the latest Windows installer.</li>
           <li><strong>Verify the file</strong> if the release publishes a SHA-256 checksum (see <a href="downloads.html#verify">Verify a download</a>).</li>
-          <li><strong>Run the installer</strong> and follow the NSIS prompts. Setup creates the start-menu and desktop entries named <strong>OpenMark Slicer</strong>, pointing at <code>OpenMarkSlicer.exe</code>.</li>
-          <li><strong>Launch OpenMark Slicer</strong> from the desktop shortcut or Start menu. Windows may ask for firewall access only if you later share profiles or use network features; direct upload is an outbound connection to the printer.</li>
+          <li><strong>Run the installer</strong> and follow the NSIS prompts. Setup creates the start-menu and desktop entries named <strong><span class="om">Open<span class="om-mark">Mark</span></span> Slicer</strong>, pointing at <code>OpenMarkSlicer.exe</code>.</li>
+          <li><strong>Launch <span class="om">Open<span class="om-mark">Mark</span></span> Slicer</strong> from the desktop shortcut or Start menu. Windows may ask for firewall access only if you later share profiles or use network features; direct upload is an outbound connection to the printer.</li>
         </ol>
         <h3>Linux</h3>
         <ol class="steps">
           <li><strong>Download the Linux build</strong> from the <a href="downloads.html">Downloads page</a>. Use the Linux asset attached to the release (its package format is shown on the release page).</li>
           <li><strong>Verify the file</strong> against any published SHA-256 checksum.</li>
-          <li><strong>Install or run it</strong> using the method for that package format, then open <strong>OpenMark Slicer</strong>.</li>
+          <li><strong>Install or run it</strong> using the method for that package format, then open <strong><span class="om">Open<span class="om-mark">Mark</span></span> Slicer</strong>.</li>
         </ol>
         <div class="callout">
           <strong class="title">No macOS build</strong>
@@ -101,7 +101,7 @@
         </div>
         <div class="callout">
           <strong class="title">Upgrading from an earlier Windows build</strong>
-          <p>Older development builds used the executable name <code>orca-slicer.exe</code>. After installing a newer build, launch the app through the <strong>OpenMark Slicer</strong> shortcut or <code>OpenMarkSlicer.exe</code> and remove any stale shortcut pointing at the old name.</p>
+          <p>Older development builds used the executable name <code>orca-slicer.exe</code>. After installing a newer build, launch the app through the <strong><span class="om">Open<span class="om-mark">Mark</span></span> Slicer</strong> shortcut or <code>OpenMarkSlicer.exe</code> and remove any stale shortcut pointing at the old name.</p>
         </div>
         <div class="table-wrap">
           <table>
@@ -109,7 +109,7 @@
             <tbody>
               <tr><td>Operating system</td><td>Windows 10 / 11 (x64) and Linux, compiled builds. No macOS build.</td></tr>
               <tr><td>Printer connection</td><td>LAN HTTP to the printer on port <code>8002</code></td></tr>
-              <tr><td>Printer firmware</td><td>OpenMark printer image (controller + compat endpoints), or stock Markforged host</td></tr>
+              <tr><td>Printer firmware</td><td><span class="om">Open<span class="om-mark">Mark</span></span> printer image (controller + compat endpoints), or stock Markforged host</td></tr>
               <tr><td>Public download</td><td>Compiled Windows and Linux builds from the releases repository</td></tr>
             </tbody>
           </table>
@@ -145,7 +145,7 @@
         <p>Fibre start and cut sequences are generated for the Mark Two fibre head; the preview shows fibre paths in a dedicated line colour so you can check ring placement before printing.</p>
 
         <h2 id="send">Sending to the printer</h2>
-        <p>OpenMark Slicer talks to the printer's controller over HTTP on port <code>8002</code>. No software needs to be installed on your PC beyond the Slicer.</p>
+        <p><span class="om">Open<span class="om-mark">Mark</span></span> Slicer talks to the printer's controller over HTTP on port <code>8002</code>. No software needs to be installed on your PC beyond the Slicer.</p>
         <ol class="steps">
           <li><strong>Set the host address.</strong> In the printer settings, the host type is <strong>Markforged</strong> and the host address is your printer's IP or hostname (for example <code>192.168.0.122</code>). Do not add a port; the Slicer appends <code>:8002</code> automatically.</li>
           <li><strong>Test the connection.</strong> The Slicer checks <code>http://&lt;printer&gt;:8002/health</code> before uploading. A failed check reports &ldquo;Could not connect to the Markforged receiver&rdquo;.</li>
@@ -159,11 +159,11 @@
         <h2 id="troubleshooting">Troubleshooting</h2>
         <details>
           <summary>&ldquo;Could not connect to the Markforged receiver&rdquo;</summary>
-          <p>The Slicer could not reach <code>http://&lt;printer&gt;:8002/health</code>. Check the printer is powered and on the same network, the address has no <code>http://</code> path or extra port, and the OpenMark controller is running. From another machine, open <code>http://&lt;printer&gt;:8002/api/v1/health</code> in a browser.</p>
+          <p>The Slicer could not reach <code>http://&lt;printer&gt;:8002/health</code>. Check the printer is powered and on the same network, the address has no <code>http://</code> path or extra port, and the <span class="om">Open<span class="om-mark">Mark</span></span> controller is running. From another machine, open <code>http://&lt;printer&gt;:8002/api/v1/health</code> in a browser.</p>
         </details>
         <details>
           <summary>The printer rejects the file or returns an HTTP error</summary>
-          <p>The controller validates uploads and checks free storage before accepting a job. Confirm the printer is running the OpenMark image, check available storage on the printer, and look at the error text shown in the Slicer dialog. A running job normally queues the new one rather than rejecting it.</p>
+          <p>The controller validates uploads and checks free storage before accepting a job. Confirm the printer is running the <span class="om">Open<span class="om-mark">Mark</span></span> image, check available storage on the printer, and look at the error text shown in the Slicer dialog. A running job normally queues the new one rather than rejecting it.</p>
         </details>
         <details>
           <summary>Slicing warns about the cooling fan or unsupported features</summary>
@@ -171,7 +171,7 @@
         </details>
         <details>
           <summary>Windows still launches an old <code>orca-slicer.exe</code></summary>
-          <p>Remove the old desktop/start-menu shortcut and use the <strong>OpenMark Slicer</strong> shortcut created by the current installer, which targets <code>OpenMarkSlicer.exe</code>. You can also check the install folder for the new executable.</p>
+          <p>Remove the old desktop/start-menu shortcut and use the <strong><span class="om">Open<span class="om-mark">Mark</span></span> Slicer</strong> shortcut created by the current installer, which targets <code>OpenMarkSlicer.exe</code>. You can also check the install folder for the new executable.</p>
         </details>
       </div>
     </div>
@@ -182,7 +182,7 @@
   <div class="wrap">
     <div class="footer-inner">
       <div>
-        <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="20"><span>OpenMark</span></a>
+        <a class="brand" href="index.html"><img class="brand-mark" src="assets/logo-mark.svg" alt="" width="35" height="36"><img class="brand-name" src="assets/logo-name.svg" alt="OpenMark" width="88" height="21"></a>
         <p>An independent open-source slicer, controller, touch UI and printer image for the Markforged Mark Two.</p>
       </div>
       <div class="footer-links">
@@ -202,7 +202,7 @@
         </div>
       </div>
     </div>
-    <div class="fineprint">Markforged and Mark Two are trademarks of Markforged, Inc. OpenMark is an independent project and is not affiliated with or endorsed by Markforged. OpenMark Slicer is derived from OrcaSlicer (AGPL-3.0); third-party components remain under their respective licenses.</div>
+    <div class="fineprint">Markforged and Mark Two are trademarks of Markforged, Inc. <span class="om">Open<span class="om-mark">Mark</span></span> is an independent project and is not affiliated with or endorsed by Markforged. <span class="om">Open<span class="om-mark">Mark</span></span> Slicer is derived from OrcaSlicer (AGPL-3.0); third-party components remain under their respective licenses.</div>
   </div>
 </footer>
 </body>

@@ -6,14 +6,14 @@
 <title>Architecture &amp; API reference — OpenMark</title>
 <meta name="description" content="Technical reference for OpenMark: system architecture, controller HTTP API, legacy compatibility routes, authentication, serial protocol, .mfp containers and touch UI runtime.">
 <meta name="theme-color" content="#080D12">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="34" height="23"><span>OpenMark</span></a>
+    <a class="brand" href="index.html"><img class="brand-mark" src="assets/logo-mark.svg" alt="" width="44" height="46"><img class="brand-name" src="assets/logo-name.svg" alt="OpenMark" width="114" height="27"></a>
     <nav class="site-nav" aria-label="Main">
       <a href="index.html">Home</a>
       <a href="slicer.html">Slicer</a>
@@ -31,7 +31,7 @@
     <div class="wrap">
       <div class="breadcrumb"><a href="index.html">Home</a> / Reference</div>
       <h1>Architecture &amp; API reference</h1>
-      <p class="lead">How the OpenMark pieces fit together, the controller's HTTP/JSON API, the compatibility routes used by the Slicer, and the serial and <code>.mfp</code> formats underneath.</p>
+      <p class="lead">How the <span class="om">Open<span class="om-mark">Mark</span></span> pieces fit together, the controller's HTTP/JSON API, the compatibility routes used by the Slicer, and the serial and <code>.mfp</code> formats underneath.</p>
     </div>
   </section>
 
@@ -53,7 +53,7 @@
 
       <div class="doc-body">
         <h2 id="architecture">Architecture</h2>
-        <p>OpenMark separates concerns into a desktop slicer, a printer-side controller and UI, and a checksummed serial link to the printer's motion/thermal firmware.</p>
+        <p><span class="om">Open<span class="om-mark">Mark</span></span> separates concerns into a desktop slicer, a printer-side controller and UI, and a checksummed serial link to the printer's motion/thermal firmware.</p>
         <pre><code>┌──────────────────────┐        HTTP :8002         ┌──────────────────────────────┐
 │  OpenMark Slicer     │  POST /print (.mfp)  ───▶ │  OpenMark controller         │
 │  (Windows &amp; Linux)  │  GET /health         ◀─── │  (BeagleBone, Python 3.11)   │
@@ -75,9 +75,9 @@
           <table>
             <thead><tr><th>Component</th><th>Role</th></tr></thead>
             <tbody>
-              <tr><td><strong>OpenMark Slicer</strong></td><td>Desktop slicer (OrcaSlicer-based) with Mark Two profiles, fibre inlay toolpaths and a Markforged print host that uploads <code>.mfp</code> jobs.</td></tr>
-              <tr><td><strong>OpenMark controller</strong></td><td>Printer-side daemon: serial arbiter, job queue/state machine, telemetry, tuning, filament workflow, diagnostics, HTTP API and static UI hosting.</td></tr>
-              <tr><td><strong>OpenMark touch UI</strong></td><td>Static HTML/CSS/JS single-page app at <code>/ui/</code>; no build step and no runtime dependencies.</td></tr>
+              <tr><td><strong><span class="om">Open<span class="om-mark">Mark</span></span> Slicer</strong></td><td>Desktop slicer (OrcaSlicer-based) with Mark Two profiles, fibre inlay toolpaths and a Markforged print host that uploads <code>.mfp</code> jobs.</td></tr>
+              <tr><td><strong><span class="om">Open<span class="om-mark">Mark</span></span> controller</strong></td><td>Printer-side daemon: serial arbiter, job queue/state machine, telemetry, tuning, filament workflow, diagnostics, HTTP API and static UI hosting.</td></tr>
+              <tr><td><strong><span class="om">Open<span class="om-mark">Mark</span></span> touch UI</strong></td><td>Static HTML/CSS/JS single-page app at <code>/ui/</code>; no build step and no runtime dependencies.</td></tr>
               <tr><td><strong>Protocol library</strong></td><td>Host-side serial framing and reply parsing: checksums, typed reply messages, firmware error codes and reply formats.</td></tr>
               <tr><td><strong>Serial bridge</strong></td><td>Raw termios transport, ack timeout policy and job streamer used by the controller on the printer.</td></tr>
               <tr><td><strong>Simulator</strong></td><td>Virtual printer and host session for testing jobs, telemetry, faults and protocol behaviour without hardware.</td></tr>
@@ -142,7 +142,7 @@
             <tbody>
               <tr><td>GET</td><td><code>/health</code></td><td>Plain-text <code>ok</code> (used by the Slicer print host test)</td></tr>
               <tr><td>GET</td><td><code>/status</code></td><td>Legacy JSON status summary</td></tr>
-              <tr><td>POST</td><td><code>/print?name=job.mfp</code></td><td>Upload and <strong>auto-start</strong> the job (what OpenMark Slicer calls)</td></tr>
+              <tr><td>POST</td><td><code>/print?name=job.mfp</code></td><td>Upload and <strong>auto-start</strong> the job (what <span class="om">Open<span class="om-mark">Mark</span></span> Slicer calls)</td></tr>
               <tr><td>POST</td><td><code>/upload?name=job.mfp</code></td><td>Upload and queue without starting</td></tr>
               <tr><td>DELETE</td><td><code>/print?name=job.mfp</code></td><td>Remove jobs with that name</td></tr>
             </tbody>
@@ -168,7 +168,7 @@
         </ul>
 
         <h2 id="mfp">.mfp container</h2>
-        <p>Markforged print jobs use a <code>.mfp</code> file. OpenMark treats it as an inspectable container:</p>
+        <p>Markforged print jobs use a <code>.mfp</code> file. <span class="om">Open<span class="om-mark">Mark</span></span> treats it as an inspectable container:</p>
         <ol>
           <li>The file is <strong>gzip-compressed</strong>.</li>
           <li>The inner payload is newline-separated records; each record is <strong>base64 of record text XOR-ed with a repeating 16-byte key</strong>. An empty record is an empty line.</li>
@@ -195,11 +195,11 @@
               <tr><td>Motherboard firmware</td><td>Not included in the eMMC image; the image updates the BeagleBone host stack only.</td></tr>
               <tr><td>Cloud / remote access</td><td>None. Everything is local to your network; no account or cloud service is required.</td></tr>
               <tr><td>Security</td><td>Plain HTTP, optional shared token. Run on a trusted LAN and change default passwords.</td></tr>
-              <tr><td>Release artifacts</td><td>Compiled OpenMark Slicer builds for Windows and Linux, and the printer eMMC image. Development sources are private at this time.</td></tr>
+              <tr><td>Release artifacts</td><td>Compiled <span class="om">Open<span class="om-mark">Mark</span></span> Slicer builds for Windows and Linux, and the printer eMMC image. Development sources are private at this time.</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="small muted">OpenMark is an independent clean-room project. Markforged and Mark Two are trademarks of Markforged, Inc. This project is not affiliated with or endorsed by Markforged.</p>
+        <p class="small muted"><span class="om">Open<span class="om-mark">Mark</span></span> is an independent clean-room project. Markforged and Mark Two are trademarks of Markforged, Inc. This project is not affiliated with or endorsed by Markforged.</p>
       </div>
     </div>
   </section>
@@ -209,7 +209,7 @@
   <div class="wrap">
     <div class="footer-inner">
       <div>
-        <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="20"><span>OpenMark</span></a>
+        <a class="brand" href="index.html"><img class="brand-mark" src="assets/logo-mark.svg" alt="" width="35" height="36"><img class="brand-name" src="assets/logo-name.svg" alt="OpenMark" width="88" height="21"></a>
         <p>An independent open-source slicer, controller, touch UI and printer image for the Markforged Mark Two.</p>
       </div>
       <div class="footer-links">
@@ -229,7 +229,7 @@
         </div>
       </div>
     </div>
-    <div class="fineprint">Markforged and Mark Two are trademarks of Markforged, Inc. OpenMark is an independent project and is not affiliated with or endorsed by Markforged. Third-party components remain under their respective licenses.</div>
+    <div class="fineprint">Markforged and Mark Two are trademarks of Markforged, Inc. <span class="om">Open<span class="om-mark">Mark</span></span> is an independent project and is not affiliated with or endorsed by Markforged. Third-party components remain under their respective licenses.</div>
   </div>
 </footer>
 </body>

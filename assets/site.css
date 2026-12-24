@@ -41,6 +41,8 @@ h3 { font-size: 1.12rem; }
 p { margin: 0 0 1rem; color: var(--muted); }
 p.lead { font-size: 1.15rem; color: var(--fg); max-width: 46rem; }
 strong { color: var(--fg); }
+.om { color: var(--fg); }
+.om-mark { color: var(--accent); }
 code, pre, kbd { font-family: var(--mono); font-size: 0.9em; }
 code { background: var(--panel-2); border: 1px solid var(--line); border-radius: 5px; padding: 0.1em 0.38em; color: #D6F6FA; }
 pre {
@@ -63,9 +65,12 @@ kbd { background: var(--panel-2); border: 1px solid var(--line-2); border-bottom
   border-bottom: 1px solid var(--line);
 }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 62px; }
-.brand { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--fg); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.98rem; }
+.brand { display: inline-flex; align-items: center; gap: 0.7rem; color: var(--fg); line-height: 1; }
 .brand:hover { color: var(--fg); text-decoration: none; }
-.brand img { width: 34px; height: auto; }
+.brand-mark { height: 46px; width: auto; display: block; flex: 0 0 auto; }
+.brand-name { height: 27px; width: auto; display: block; }
+.site-footer .brand-mark { height: 36px; }
+.site-footer .brand-name { height: 21px; }
 .site-nav { display: flex; align-items: center; gap: 0.25rem; flex-wrap: wrap; justify-content: flex-end; }
 .site-nav a { color: var(--muted); font-size: 0.9rem; padding: 0.45rem 0.7rem; border-radius: 7px; }
 .site-nav a:hover { color: var(--fg); background: var(--panel-2); text-decoration: none; }
@@ -230,6 +235,8 @@ hr.rule { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
   .toc { position: static !important; }
 }
 @media (max-width: 640px) {
+  .brand-mark { height: 42px; }
+  .brand-name { height: 24px; }
   .header-inner { flex-direction: column; align-items: flex-start; padding: 0.75rem 0; gap: 0.5rem; }
   .site-nav { justify-content: flex-start; }
   .grid-2, .grid-3, .gallery-2, .gallery-3, .touch-gallery { grid-template-columns: 1fr; }

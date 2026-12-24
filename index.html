@@ -6,14 +6,14 @@
 <title>OpenMark — Open-source 3D printing for the Mark Two</title>
 <meta name="description" content="OpenMark is an independent open-source firmware, controller, touch UI and slicer for the Markforged Mark Two 3D printer.">
 <meta name="theme-color" content="#080D12">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="34" height="23"><span>OpenMark</span></a>
+    <a class="brand" href="index.html"><img class="brand-mark" src="assets/logo-mark.svg" alt="" width="44" height="46"><img class="brand-name" src="assets/logo-name.svg" alt="OpenMark" width="114" height="27"></a>
     <nav class="site-nav" aria-label="Main">
       <a href="index.html" aria-current="page">Home</a>
       <a href="slicer.html">Slicer</a>
@@ -31,7 +31,7 @@
     <div class="wrap hero-center">
       <img class="hero-logo" src="assets/logo.svg" alt="OpenMark logo">
       <div class="eyebrow">Independent &middot; Open source &middot; Mark Two</div>
-      <h1 class="wordmark">OpenMark</h1>
+      <h1 class="wordmark"><span class="om">Open<span class="om-mark">Mark</span></span></h1>
       <p class="lead">An open-source slicer, controller, touch UI and printer image for the Markforged Mark Two &mdash; built from scratch in the open, with no cloud account required.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="downloads.html">Download the latest release</a>
@@ -44,21 +44,21 @@
   <section class="section">
     <div class="wrap">
       <div class="section-head center">
-        <div class="eyebrow">What is OpenMark?</div>
+        <div class="eyebrow">What is <span class="om">Open<span class="om-mark">Mark</span></span>?</div>
         <h2>Everything between your model and the printer, in the open</h2>
-        <p>OpenMark replaces the stock host software on the Mark Two with an independently written toolchain: a desktop slicer, a printer-side controller daemon, a 480&times;272 touchscreen interface, and a bootable printer image.</p>
+        <p><span class="om">Open<span class="om-mark">Mark</span></span> replaces the stock host software on the Mark Two with an independently written toolchain: a desktop slicer, a printer-side controller daemon, a 480&times;272 touchscreen interface, and a bootable printer image.</p>
       </div>
       <div class="grid grid-3">
         <a class="card" href="slicer.html">
           <div class="icon">S</div>
-          <h3>OpenMark Slicer</h3>
+          <h3><span class="om">Open<span class="om-mark">Mark</span></span> Slicer</h3>
           <p>An OrcaSlicer-based desktop slicer configured for the Mark Two: Onyx and Carbon Fiber profiles, continuous-fibre inlay toolpaths, and one-click upload of <code>.mfp</code> print jobs.</p>
           <p><span class="pill">Windows &amp; Linux builds</span></p>
         </a>
         <a class="card" href="printer.html">
           <div class="icon">P</div>
-          <h3>OpenMark printer image</h3>
-          <p>A complete bootable image for the printer's BeagleBone. It replaces Matterhorn and netprint with the OpenMark controller and touch UI, while keeping the stock serial firmware path.</p>
+          <h3><span class="om">Open<span class="om-mark">Mark</span></span> printer image</h3>
+          <p>A complete bootable image for the printer's BeagleBone. It replaces Matterhorn and netprint with the <span class="om">Open<span class="om-mark">Mark</span></span> controller and touch UI, while keeping the stock serial firmware path.</p>
           <p><span class="pill">eMMC image</span></p>
         </a>
         <a class="card" href="reference.html">
@@ -81,14 +81,14 @@
       <div class="gallery-2">
         <figure class="shot">
           <img src="assets/screenshots/slicer-fiber-preview.jpg" alt="OpenMark Slicer preview showing fibre inlay rings in red on a 3D model" loading="lazy">
-          <figcaption>OpenMark Slicer &mdash; previewing continuous-fibre inlay rings around an internal pocket (early test capture with validation overlays).</figcaption>
+          <figcaption><span class="om">Open<span class="om-mark">Mark</span></span> Slicer &mdash; previewing continuous-fibre inlay rings around an internal pocket (early test capture with validation overlays).</figcaption>
         </figure>
         <figure class="shot">
           <img src="assets/screenshots/touch-tune.png" alt="OpenMark touch UI Tune screen with large scroll arrows" loading="lazy">
-          <figcaption>OpenMark touch UI &mdash; the Tune screen with large hold-to-repeat scroll arrows on a 480&times;272 panel.</figcaption>
+          <figcaption><span class="om">Open<span class="om-mark">Mark</span></span> touch UI &mdash; the Tune screen with large hold-to-repeat scroll arrows on a 480&times;272 panel.</figcaption>
         </figure>
       </div>
-      <p class="small muted" style="margin-top:0.8rem">Touch UI screenshots were captured against the OpenMark mock controller with demo data. Slicer screenshots are unretouched captures from a real Mark Two test project.</p>
+      <p class="small muted" style="margin-top:0.8rem">Touch UI screenshots were captured against the <span class="om">Open<span class="om-mark">Mark</span></span> mock controller with demo data. Slicer screenshots are unretouched captures from a real Mark Two test project.</p>
     </div>
   </section>
 
@@ -99,15 +99,15 @@
         <h2>From CAD model to printed part</h2>
       </div>
       <div class="pipeline">
-        <div class="pipe-step"><div class="num">01 &middot; Slice</div><h4>OpenMark Slicer</h4><p>Load your model, pick Mark Two profiles, place fibre rings and slice plastic + fibre paths.</p></div>
+        <div class="pipe-step"><div class="num">01 &middot; Slice</div><h4><span class="om">Open<span class="om-mark">Mark</span></span> Slicer</h4><p>Load your model, pick Mark Two profiles, place fibre rings and slice plastic + fibre paths.</p></div>
         <div class="pipe-step"><div class="num">02 &middot; Send</div><h4>Upload as .mfp</h4><p>The Slicer wraps the G-code in a <code>.mfp</code> container and POSTs it to the printer on port 8002.</p></div>
-        <div class="pipe-step"><div class="num">03 &middot; Stream</div><h4>OpenMark controller</h4><p>The controller queues the job, prepares commands and streams them over the serial link.</p></div>
+        <div class="pipe-step"><div class="num">03 &middot; Stream</div><h4><span class="om">Open<span class="om-mark">Mark</span></span> controller</h4><p>The controller queues the job, prepares commands and streams them over the serial link.</p></div>
         <div class="pipe-step"><div class="num">04 &middot; Control</div><h4>Touch UI &amp; panel</h4><p>Monitor progress, pause or resume, tune the machine and run filament changes from the panel.</p></div>
       </div>
       <div class="grid grid-2">
         <div class="card">
           <h3>Controller-owned serial, safely</h3>
-          <p>The OpenMark controller is the single owner of the serial link, with an exclusive lock, bounded wire logs, a persistent job queue and crash-recovery that never auto-resumes an interrupted job.</p>
+          <p>The <span class="om">Open<span class="om-mark">Mark</span></span> controller is the single owner of the serial link, with an exclusive lock, bounded wire logs, a persistent job queue and crash-recovery that never auto-resumes an interrupted job.</p>
         </div>
         <div class="card">
           <h3>No cloud dependency</h3>
@@ -124,8 +124,8 @@
         <h2>Start here</h2>
       </div>
       <div class="grid grid-3">
-        <a class="card" href="slicer.html"><h3>Slicer guide</h3><p>Install OpenMark Slicer on Windows or Linux, pick Mark Two profiles, preview fibre and send your first job.</p></a>
-        <a class="card" href="printer.html"><h3>Printer image guide</h3><p>Flash the OpenMark eMMC image, check the first boot, reach the touch UI and roll back if needed.</p></a>
+        <a class="card" href="slicer.html"><h3>Slicer guide</h3><p>Install <span class="om">Open<span class="om-mark">Mark</span></span> Slicer on Windows or Linux, pick Mark Two profiles, preview fibre and send your first job.</p></a>
+        <a class="card" href="printer.html"><h3>Printer image guide</h3><p>Flash the <span class="om">Open<span class="om-mark">Mark</span></span> eMMC image, check the first boot, reach the touch UI and roll back if needed.</p></a>
         <a class="card" href="touch-ui.html"><h3>Touch UI guide</h3><p>Every screen explained: Home, Jobs, Control, Tune, Settings, scroll arrows, dialogs and panel keys.</p></a>
       </div>
       <p class="center" style="margin-top:1.5rem"><a class="btn btn-primary" href="downloads.html">Go to downloads</a></p>
@@ -136,7 +136,7 @@
     <div class="wrap">
       <div class="callout">
         <strong class="title">Project status &amp; independence</strong>
-        <p>OpenMark is an early-stage, independently developed project. It is not affiliated with, sponsored by, or endorsed by Markforged, Inc. Public releases contain compiled builds only: OpenMark Slicer for Windows and Linux, and the printer eMMC image. Always keep a known-good backup of your printer before flashing.</p>
+        <p><span class="om">Open<span class="om-mark">Mark</span></span> is an early-stage, independently developed project. It is not affiliated with, sponsored by, or endorsed by Markforged, Inc. Public releases contain compiled builds only: <span class="om">Open<span class="om-mark">Mark</span></span> Slicer for Windows and Linux, and the printer eMMC image. Always keep a known-good backup of your printer before flashing.</p>
       </div>
     </div>
   </section>
@@ -146,7 +146,7 @@
   <div class="wrap">
     <div class="footer-inner">
       <div>
-        <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="20"><span>OpenMark</span></a>
+        <a class="brand" href="index.html"><img class="brand-mark" src="assets/logo-mark.svg" alt="" width="35" height="36"><img class="brand-name" src="assets/logo-name.svg" alt="OpenMark" width="88" height="21"></a>
         <p>An independent open-source slicer, controller, touch UI and printer image for the Markforged Mark Two.</p>
       </div>
       <div class="footer-links">
@@ -166,7 +166,7 @@
         </div>
       </div>
     </div>
-    <div class="fineprint">Markforged and Mark Two are trademarks of Markforged, Inc. OpenMark is an independent project and is not affiliated with or endorsed by Markforged. Third-party components remain under their respective licenses.</div>
+    <div class="fineprint">Markforged and Mark Two are trademarks of Markforged, Inc. <span class="om">Open<span class="om-mark">Mark</span></span> is an independent project and is not affiliated with or endorsed by Markforged. Third-party components remain under their respective licenses.</div>
   </div>
 </footer>
 </body>

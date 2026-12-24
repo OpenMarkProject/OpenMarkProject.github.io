@@ -22,6 +22,13 @@ GitHub Pages rebuilds automatically. `.nojekyll` disables Jekyll processing.
 ## Brand and content rules
 
 - Palette: `#080D12` background, `#F7FAFC` text, `#16C6D5` accent.
+- Logo assets: `assets/logo-mark.svg` (icon mark only, used in header,
+  footer and favicon), `assets/logo-name.svg` (Open/white + Mark/cyan
+  wordmark, shown next to the mark in the header and footer), and the full
+  stacked `assets/logo.svg` (used in the home-page hero).
+- Visible brand text is wrapped as
+  `<span class="om">Open<span class="om-mark">Mark</span></span>` so the
+  wordmark stays white + cyan everywhere outside code blocks.
 - Link only public destinations: the releases repository
   `https://github.com/OpenMarkProject/resources/releases` (compiled Slicer
   builds for Windows and Linux plus the printer eMMC image) and this site's
