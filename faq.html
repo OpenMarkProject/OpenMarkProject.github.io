@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ — OpenMark</title>
+<meta name="description" content="Frequently asked questions about OpenMark downloads, the printer image, the touch UI, OpenMark Slicer, safety and licensing.">
+<meta name="theme-color" content="#080D12">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="34" height="23"><span>OpenMark</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="slicer.html">Slicer</a>
+      <a href="printer.html">Printer image</a>
+      <a href="touch-ui.html">Touch UI</a>
+      <a href="reference.html">Reference</a>
+      <a href="faq.html" aria-current="page">FAQ</a>
+      <a class="nav-cta" href="downloads.html">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="index.html">Home</a> / FAQ</div>
+      <h1>Frequently asked questions</h1>
+      <p class="lead">Short answers about downloads, flashing the printer, the touch UI, OpenMark Slicer and project scope.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap doc-layout">
+      <aside class="toc" aria-label="On this page">
+        <h4>Categories</h4>
+        <a href="#downloads">Downloads &amp; releases</a>
+        <a href="#printer">Printer image</a>
+        <a href="#touch">Touch UI</a>
+        <a href="#slicer">OpenMark Slicer</a>
+        <a href="#project">Project &amp; safety</a>
+      </aside>
+
+      <div class="doc-body">
+        <h2 id="downloads">Downloads &amp; releases</h2>
+        <h3>Where do I download OpenMark?</h3>
+        <p>Everything is published on the public releases page of the <code>OpenMarkProject/resources</code> repository. The <a href="downloads.html">Downloads page</a> links straight to the latest release.</p>
+        <h3>Why don't I see links to the other OpenMark repositories?</h3>
+        <p>Development repositories are private at this stage and cannot be viewed publicly. Public releases contain compiled binaries only: the Windows Slicer installer and the printer eMMC image. This site intentionally links only to public resources.</p>
+        <h3>Is there a Linux or macOS Slicer build?</h3>
+        <p>The public release currently ships a compiled Windows installer for OpenMark Slicer. No Linux or macOS public build is offered yet.</p>
+        <h3>Is a checksum published for each file?</h3>
+        <p>When a release publishes SHA-256 checksums, verify your download before running or flashing it. The <a href="downloads.html#verify">Downloads page</a> shows the commands. The uncompressed printer image is always 3,825,205,248 bytes.</p>
+
+        <h2 id="printer">Printer image</h2>
+        <h3>What does the printer image actually replace?</h3>
+        <p>It is a full-disk image for the printer's BeagleBone host. It replaces the stock Matterhorn UI and netprint services with the OpenMark controller and touch UI, and keeps the serial protocol link to the printer's motion/thermal firmware. See <a href="printer.html#changes">What changes on the printer</a>.</p>
+        <h3>Does the image flash the motherboard/AVR firmware?</h3>
+        <p>No. The image updates the BeagleBone host only; it does not contain or flash the separate motherboard/AVR firmware.</p>
+        <h3>How do I go back to the stock printer?</h3>
+        <p>Re-flash your known-good stock image using the same procedure. For a no-reflash rollback, stop and disable <code>openmark-controller</code>, restore the stock <code>start_markforged.sh</code> line that starts Matterhorn, and reboot. Steps and recovery commands are in <a href="printer.html#rollback">Rollback &amp; recovery</a>.</p>
+        <h3>Why is the touch UI stuck on &ldquo;OpenMark connecting&hellip;&rdquo;?</h3>
+        <p>The splash intentionally stays up until the controller reports a connected serial link. If it never clears, the controller cannot reach the printer's serial firmware or isn't running. Check the health endpoint from another machine (<code>http://&lt;printer&gt;:8002/health</code>) and review the on-printer diagnostics in <a href="printer.html#rollback">Rollback &amp; recovery</a>.</p>
+        <h3>What IP address does the printer use?</h3>
+        <p>It keeps the network configuration from the image. The Slicer profile uses <code>192.168.0.122</code> as an example LAN address, and over the BeagleBone USB RNDIS gadget the printer is typically reachable at <code>192.168.7.2</code>. Use the address your printer receives on your network.</p>
+        <h3>Do I need to flash the printer to use OpenMark Slicer?</h3>
+        <p>No, you can install and slice with the Slicer on its own. Direct upload uses the printer's HTTP print host; the complete OpenMark experience &mdash; controller, touch UI, Printer Files browser and compatibility endpoints &mdash; comes with the OpenMark image.</p>
+
+        <h2 id="touch">Touch UI</h2>
+        <h3>Why are there giant arrow buttons instead of normal scrollbars?</h3>
+        <p>On a 480&times;272 touch panel, default scrollbars are too small to hit reliably. When a screen overflows, OpenMark shows two 44 px-wide hold-to-repeat arrows in a fixed right-hand gutter and hides the default scrollbars. The arrows disappear automatically when a screen fits without scrolling. See <a href="touch-ui.html#scroll">Custom scroll arrows</a>.</p>
+        <h3>Can I open the touch UI on my computer?</h3>
+        <p>Yes. Open <code>http://&lt;printer&gt;:8002/ui/</code> in a desktop browser. On the printer the UI is loaded with <code>?kiosk=1</code> to hide the cursor; leave that off in a desktop browser so you can click normally.</p>
+        <h3>Why does the UI avoid modern CSS features like grid and gap?</h3>
+        <p>The stock kiosk runtime is nw.js 29 (Chromium 29, 2013-era). The UI uses prefixed flexbox, no CSS grid, no <code>gap</code> and no <code>inset</code>; its JavaScript is ES2017-safe. It still renders correctly in current desktop browsers.</p>
+        <h3>Why is the Filament button sometimes disabled?</h3>
+        <p>The touch UI currently enables the guided filament-change button only when no active job is present. The controller still implements the full filament workflow, including pausing a printing job before starting a change.</p>
+        <h3>My panel buttons do nothing. Why?</h3>
+        <p>Physical key handling depends on the controller exposing the five panel inputs through <code>/api/v1/keys</code>. When they are reported, the UI maps them to scroll, tab navigation, confirm/back overlays, short-press pause/resume and hold-to-cancel. If your unit does not report them yet, use the touchscreen. See <a href="touch-ui.html#keys">Panel keys</a>.</p>
+        <h3>Why does bed leveling only show instructions?</h3>
+        <p>Automatic probing is not implemented. The touch UI walks you through the three manual leveling points and lets you confirm when done. See <a href="touch-ui.html#control">Control</a>.</p>
+
+        <h2 id="slicer">OpenMark Slicer</h2>
+        <h3>What is OpenMark Slicer based on?</h3>
+        <p>It is derived from OrcaSlicer under the AGPL-3.0, configured for the Markforged Mark Two with Markforged-branded profiles, a continuous-fibre inlay workflow and a Markforged print host. The Windows executable is renamed <code>OpenMarkSlicer.exe</code>.</p>
+        <h3>The Slicer can't connect to the printer. What should I check?</h3>
+        <p>Check the printer address in the Markforged host settings (IP or hostname, no port), make sure the printer is on the same network, and open <code>http://&lt;printer&gt;:8002/health</code> from your PC. The Slicer tests the same endpoint before uploading.</p>
+        <h3>Why do I get warnings about a cooling fan?</h3>
+        <p>The Mark Two has no conventional part-cooling fan. OrcaSlicer warns about missing cooling capability on the Mark Two profile; this is expected and does not by itself prevent printing.</p>
+        <h3>Why are fibre rings missing on some layers?</h3>
+        <p>Check the <strong>Fibre</strong> page in the process settings: fibre inlay may be disabled, the layer mode (Alternating vs Isotropic) changes which layers receive fibre, and rings with corners tighter than <em>Minimum corner radius</em> are intentionally dropped. The Preview shows fibre paths in their own line colour. See <a href="slicer.html#fibre">Fibre inlay</a>.</p>
+        <h3>Does OpenMark support the Metal X?</h3>
+        <p>No. OpenMark targets the Markforged Mark Two. Metal X features are out of scope.</p>
+
+        <h2 id="project">Project &amp; safety</h2>
+        <h3>Is OpenMark affiliated with Markforged?</h3>
+        <p>No. OpenMark is an independent project and is not affiliated with, sponsored by, or endorsed by Markforged, Inc. Markforged and Mark Two are trademarks of Markforged, Inc.</p>
+        <h3>What are the licensing terms?</h3>
+        <p>OpenMark Slicer is derived from OrcaSlicer and distributed under the AGPL-3.0; any third-party components remain under their respective licenses. Check the release notes and license files bundled with each release.</p>
+        <h3>How do I stay safe when trying OpenMark?</h3>
+        <p>Keep a known-good backup image, stay within reach of the power switch and e-stop during the first boot and first print, confirm every motion/heating action on the touch UI, and change any default passwords before putting the printer on an untrusted network.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="20"><span>OpenMark</span></a>
+        <p>An independent open-source slicer, controller, touch UI and printer image for the Markforged Mark Two.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Documentation</h4>
+          <a href="printer.html">Printer image &amp; install</a>
+          <a href="touch-ui.html">Touch UI guide</a>
+          <a href="slicer.html">Slicer guide</a>
+          <a href="reference.html">Architecture &amp; API</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <a href="downloads.html">Downloads</a>
+          <a href="https://github.com/OpenMarkProject/resources/releases">GitHub Releases</a>
+          <a href="https://github.com/OpenMarkProject/OpenMarkProject.github.io">Site source</a>
+        </div>
+      </div>
+    </div>
+    <div class="fineprint">Markforged and Mark Two are trademarks of Markforged, Inc. OpenMark is an independent project and is not affiliated with or endorsed by Markforged. Third-party components remain under their respective licenses.</div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downloads — OpenMark</title>
+<meta name="description" content="Download the latest OpenMark Slicer for Windows and the OpenMark printer eMMC image from the public releases page.">
+<meta name="theme-color" content="#080D12">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="34" height="23"><span>OpenMark</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="slicer.html">Slicer</a>
+      <a href="printer.html">Printer image</a>
+      <a href="touch-ui.html">Touch UI</a>
+      <a href="reference.html">Reference</a>
+      <a href="faq.html">FAQ</a>
+      <a class="nav-cta" href="downloads.html" aria-current="page">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="index.html">Home</a> / Downloads</div>
+      <h1>Downloads</h1>
+      <p class="lead">OpenMark releases ship compiled binaries only: the Windows Slicer installer and the bootable printer eMMC image. Everything is published on the public releases page.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap doc-layout">
+      <aside class="toc" aria-label="On this page">
+        <h4>On this page</h4>
+        <a href="#latest">Latest release</a>
+        <a href="#slicer">OpenMark Slicer</a>
+        <a href="#image">Printer image</a>
+        <a href="#verify">Verify a download</a>
+        <a href="#requirements">Requirements</a>
+        <a href="#next">Next steps</a>
+      </aside>
+
+      <div class="doc-body">
+        <h2 id="latest">Latest release</h2>
+        <div class="card card-accent">
+          <div class="badge-row"><span class="pill">Compiled builds</span><span class="pill">Public releases</span></div>
+          <h3>OpenMark releases on GitHub</h3>
+          <p>Release notes, checksums (when published) and downloadable files live in the <code>OpenMarkProject/resources</code> repository. That repository contains only the compiled release artifacts &mdash; no development sources.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://github.com/OpenMarkProject/resources/releases/latest">Open the latest release</a>
+            <a class="btn" href="https://github.com/OpenMarkProject/resources/releases">All releases</a>
+          </div>
+        </div>
+
+        <h2 id="slicer">1. OpenMark Slicer (Windows)</h2>
+        <div class="card">
+          <h3>OpenMark Slicer installer</h3>
+          <p>The desktop slicer for the Mark Two, derived from OrcaSlicer and packaged with the Markforged printer, filament and process profiles. It installs as <code>OpenMarkSlicer.exe</code> and creates an <strong>OpenMark Slicer</strong> desktop shortcut.</p>
+          <ul class="checks">
+            <li>Mark Two 0.4 nozzle machine profile</li>
+            <li>Onyx and Carbon Fiber material profiles</li>
+            <li>Continuous-fibre inlay toolpaths and preview</li>
+            <li>Direct upload to the printer as a <code>.mfp</code> job on port 8002</li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://github.com/OpenMarkProject/resources/releases/latest">Download Slicer</a>
+            <a class="btn" href="slicer.html">Install &amp; usage guide</a>
+          </div>
+        </div>
+
+        <h2 id="image">2. OpenMark printer eMMC image</h2>
+        <div class="card">
+          <h3>Bootable printer image (~3.6 GiB)</h3>
+          <p>A full-disk image for the printer's BeagleBone storage. It replaces the stock Matterhorn UI and netprint services with the <strong>OpenMark controller</strong> and the <strong>OpenMark touch UI</strong>, while keeping the printer's low-level serial firmware path.</p>
+          <ul class="checks">
+            <li>OpenMark controller service, enabled at boot</li>
+            <li>OpenMark touch UI served at <code>http://&lt;printer&gt;:8002/ui/</code></li>
+            <li>Legacy-compatible <code>/print</code>, <code>/upload</code>, <code>/status</code> and <code>/health</code> endpoints</li>
+            <li>Boot splash held until the serial link is connected</li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://github.com/OpenMarkProject/resources/releases/latest">Download printer image</a>
+            <a class="btn" href="printer.html">Flash &amp; first-boot guide</a>
+          </div>
+        </div>
+
+        <h2 id="verify">Verify a download</h2>
+        <p>If the release notes publish a SHA-256 checksum, compare it before flashing or installing. On Linux or macOS:</p>
+        <pre><code>sha256sum path/to/downloaded-file             # Linux
+shasum -a 256 path/to/downloaded-file        # macOS</code></pre>
+        <p>On Windows PowerShell:</p>
+        <pre><code>Get-FileHash .\path\to\downloaded-file -Algorithm SHA256</code></pre>
+        <p>The printer image is a raw disk image. If compressed in the release (for example <code>.zip</code> or <code>.xz</code>), extract it first and check the size before writing: the uncompressed image is 3,825,205,248 bytes (3.56 GiB).</p>
+
+        <h2 id="requirements">Requirements at a glance</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Item</th><th>Requirement</th></tr></thead>
+            <tbody>
+              <tr><td>Printer</td><td>Markforged Mark Two with its BeagleBone host board</td></tr>
+              <tr><td>Slicer</td><td>Windows 10 or 11 (x64); compiled Windows build</td></tr>
+              <tr><td>Printer image</td><td>Target boot medium at least 3.56 GiB + a way to write a raw disk image</td></tr>
+              <tr><td>Network</td><td>Printer reachable on your LAN; controller HTTP port <code>8002</code></td></tr>
+              <tr><td>First-boot safety</td><td>Known-good backup of the original printer image; operator present</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="next">Next steps</h2>
+        <div class="grid grid-3">
+          <a class="card" href="slicer.html"><h3>Install the Slicer</h3><p>Windows installation, first slice, fibre preview and sending a job.</p></a>
+          <a class="card" href="printer.html"><h3>Flash the printer</h3><p>Write the image, verify the first boot, open the touch UI.</p></a>
+          <a class="card" href="touch-ui.html"><h3>Learn the touch UI</h3><p>Screen-by-screen guide to the 480&times;272 panel interface.</p></a>
+        </div>
+
+        <div class="callout warn" style="margin-top:1.6rem">
+          <strong class="title">A note on source code</strong>
+          <p>Development repositories are private at this stage. This site intentionally links only to the public releases repository and its artifacts. OpenMark Slicer is derived from OrcaSlicer; third-party components remain under their respective licenses.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="20"><span>OpenMark</span></a>
+        <p>An independent open-source slicer, controller, touch UI and printer image for the Markforged Mark Two.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Documentation</h4>
+          <a href="printer.html">Printer image &amp; install</a>
+          <a href="touch-ui.html">Touch UI guide</a>
+          <a href="slicer.html">Slicer guide</a>
+          <a href="reference.html">Architecture &amp; API</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <a href="downloads.html">Downloads</a>
+          <a href="https://github.com/OpenMarkProject/resources/releases">GitHub Releases</a>
+          <a href="https://github.com/OpenMarkProject/OpenMarkProject.github.io">Site source</a>
+        </div>
+      </div>
+    </div>
+    <div class="fineprint">Markforged and Mark Two are trademarks of Markforged, Inc. OpenMark is an independent project and is not affiliated with or endorsed by Markforged. Third-party components remain under their respective licenses.</div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenMark Slicer — OpenMark</title>
+<meta name="description" content="OpenMark Slicer: an OrcaSlicer-based desktop slicer for the Markforged Mark Two with Onyx and Carbon Fiber profiles, continuous-fibre inlay and direct .mfp upload.">
+<meta name="theme-color" content="#080D12">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="34" height="23"><span>OpenMark</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="slicer.html" aria-current="page">Slicer</a>
+      <a href="printer.html">Printer image</a>
+      <a href="touch-ui.html">Touch UI</a>
+      <a href="reference.html">Reference</a>
+      <a href="faq.html">FAQ</a>
+      <a class="nav-cta" href="downloads.html">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="index.html">Home</a> / Slicer</div>
+      <h1>OpenMark Slicer</h1>
+      <p class="lead">A desktop slicer for the Markforged Mark Two, derived from OrcaSlicer. It ships with Mark Two machine, material and process profiles, generates continuous-fibre inlay toolpaths, and sends print jobs straight to the printer as <code>.mfp</code> files.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap doc-layout">
+      <aside class="toc" aria-label="On this page">
+        <h4>On this page</h4>
+        <a href="#overview">Overview</a>
+        <a href="#screens">Screenshots</a>
+        <a href="#install">Install on Windows</a>
+        <a href="#first-print">Your first slice</a>
+        <a href="#fibre">Fibre inlay</a>
+        <a href="#send">Sending to the printer</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+      </aside>
+
+      <div class="doc-body">
+        <h2 id="overview">Overview</h2>
+        <div class="badge-row"><span class="pill">Windows build</span><span class="pill">OrcaSlicer-based</span><span class="pill">Direct LAN upload</span></div>
+        <p>OpenMark Slicer is a branded fork of OrcaSlicer configured for the Mark Two. The public release is a compiled Windows installer; it installs the executable <code>OpenMarkSlicer.exe</code> and an <strong>OpenMark Slicer</strong> desktop shortcut. Everything runs locally &mdash; no cloud account, no Eiger connection.</p>
+        <ul class="checks">
+          <li><strong>Mark Two profiles</strong> &mdash; <code>Mark Two 0.4 nozzle</code> machine, <code>Onyx (Markforged)</code> and <code>Carbon Fiber (Markforged)</code> materials, <code>Mark Two 0.20mm Onyx</code> process.</li>
+          <li><strong>Fibre inlay</strong> &mdash; concentric continuous-fibre rings inside the outer walls, with alternating or isotropic layer modes.</li>
+          <li><strong>Markforged print host</strong> &mdash; tests the printer's <code>/health</code> endpoint, wraps sliced G-code into a <code>.mfp</code> container and uploads it to port 8002.</li>
+          <li><strong>Preview</strong> &mdash; colour-coded plastic and fibre paths, line-type legend, travel/retract visibility and print estimates.</li>
+        </ul>
+
+        <h2 id="screens">Screenshots</h2>
+        <div class="gallery-2">
+          <figure class="shot">
+            <img src="assets/screenshots/slicer-prepare.jpg" alt="OpenMark Slicer preview view with Mark Two profiles, fibre inlay page and validation messages from an early test project" loading="lazy">
+            <figcaption>Preview view: Mark Two profiles, the Fibre page and the G-code preview. The red toasts are validation messages from an early test project.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/screenshots/slicer-fiber-preview.jpg" alt="Preview showing red continuous-fibre rings around an internal pocket with Fibre listed in the line-type legend" loading="lazy">
+            <figcaption>Preview: continuous-fibre rings (red) laid around an internal pocket, with Fibre listed in the line-type legend.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/screenshots/slicer-toolpaths.jpg" alt="Close-up toolpath preview showing a cyan fibre pass and G-code with cut fibre commands" loading="lazy">
+            <figcaption>Close-up toolpath check: the fibre pass in cyan and cut/prime commands in the G-code panel.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/screenshots/slicer-upload-error.jpg" alt="OpenMark Slicer error dialog reporting an HTTP 500 response during a print host upload test" loading="lazy">
+            <figcaption>Error reporting: when an early test server rejected an upload with HTTP 500, the Slicer showed the printer&rsquo;s response in a dialog.</figcaption>
+          </figure>
+        </div>
+        <p class="small muted">These captures come from an early Mark Two test project; its validation warnings remain visible in red rather than being edited out.</p>
+
+        <h2 id="install">Install on Windows</h2>
+        <ol class="steps">
+          <li><strong>Download the installer</strong> from the <a href="downloads.html">Downloads page</a>. It links to the public releases repository; pick the latest Windows installer build.</li>
+          <li><strong>Verify the file</strong> if the release publishes a SHA-256 checksum (see <a href="downloads.html#verify">Verify a download</a>).</li>
+          <li><strong>Run the installer</strong> and follow the NSIS prompts. Setup creates the start-menu and desktop entries named <strong>OpenMark Slicer</strong>, pointing at <code>OpenMarkSlicer.exe</code>.</li>
+          <li><strong>Launch OpenMark Slicer</strong> from the desktop shortcut or Start menu. Windows may ask for firewall access only if you later share profiles or use network features; direct upload is an outbound connection to the printer.</li>
+        </ol>
+        <div class="callout">
+          <strong class="title">Upgrading from an earlier build</strong>
+          <p>Older development builds used the executable name <code>orca-slicer.exe</code>. After installing a newer build, launch the app through the <strong>OpenMark Slicer</strong> shortcut or <code>OpenMarkSlicer.exe</code> and remove any stale shortcut pointing at the old name.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Item</th><th>Supported</th></tr></thead>
+            <tbody>
+              <tr><td>Operating system</td><td>Windows 10 / 11 (x64), compiled build</td></tr>
+              <tr><td>Printer connection</td><td>LAN HTTP to the printer on port <code>8002</code></td></tr>
+              <tr><td>Printer firmware</td><td>OpenMark printer image (controller + compat endpoints), or stock Markforged host</td></tr>
+              <tr><td>Public download</td><td>Compiled Windows installer from the releases repository</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="first-print">Your first slice</h2>
+        <ol class="steps">
+          <li><strong>Check the printer selection.</strong> Choose the <code>Mark Two 0.4 nozzle</code> printer (a copied preset is normal). Confirm the two filament slots show <code>Onyx (Markforged)</code> and <code>Carbon Fiber (Markforged)</code>.</li>
+          <li><strong>Load a model.</strong> File &rarr; Import (or drag-and-drop STL/STEP/3MF/OBJ). Arrange and orient the part on the 320 &times; 132 mm Mark Two build plate.</li>
+          <li><strong>Pick a process.</strong> Start from <code>Mark Two 0.20mm Onyx</code>. The expected Mark Two warnings &mdash; for example no part-cooling fan &mdash; may appear in the slicing results panel.</li>
+          <li><strong>Enable fibre if needed.</strong> Open the <strong>Fibre</strong> process page and enable <strong>Fibre inlay</strong> (details below).</li>
+          <li><strong>Slice and inspect.</strong> Switch to <strong>Preview</strong>, scrub through layers and check the line-type legend and any warnings. Use the right-hand panel to confirm time, material use and fibre length.</li>
+          <li><strong>Send to the printer.</strong> Use <strong>Print</strong> (top right) with the Markforged host configured, or export and transfer the job separately.</li>
+        </ol>
+
+        <h2 id="fibre">Fibre inlay</h2>
+        <p>The <strong>Fibre</strong> page controls the continuous-fibre head (tool T1). Enable <strong>Fibre inlay</strong> to lay rings inside the outer plastic walls; the plastic layers seal them in.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Fibre layer mode</strong></td><td><em>Alternating</em> (rings on every other layer, sealed by the plastic-only layer between) or <em>Isotropic</em> (rings on every allowed layer).</td></tr>
+              <tr><td><strong>Offset from walls</strong></td><td>Distance from the innermost wall edge to the first fibre ring centreline.</td></tr>
+              <tr><td><strong>Ring count</strong> / <strong>Ring spacing</strong></td><td>Number of concentric rings and centreline spacing between them (fibre width plus gap).</td></tr>
+              <tr><td><strong>Center rings</strong></td><td>Spread rings evenly across the wall-to-infill gap instead of stacking from the innermost wall.</td></tr>
+              <tr><td><strong>Minimum corner radius</strong></td><td>Rings with tighter corners are dropped rather than laid.</td></tr>
+              <tr><td><strong>Fibre width</strong></td><td>Fibre extrusion width used for flow and infill clearance.</td></tr>
+              <tr><td><strong>Infill clearance</strong> / <strong>Fibre speed</strong></td><td>Extra gap to the plastic infill, and the print speed for fibre rings.</td></tr>
+              <tr><td><strong>Features</strong></td><td>Choose which features may receive fibre rings: outer walls, inner walls, internal solid infill, top surface.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Fibre start and cut sequences are generated for the Mark Two fibre head; the preview shows fibre paths in a dedicated line colour so you can check ring placement before printing.</p>
+
+        <h2 id="send">Sending to the printer</h2>
+        <p>OpenMark Slicer talks to the printer's controller over HTTP on port <code>8002</code>. No software needs to be installed on your PC beyond the Slicer.</p>
+        <ol class="steps">
+          <li><strong>Set the host address.</strong> In the printer settings, the host type is <strong>Markforged</strong> and the host address is your printer's IP or hostname (for example <code>192.168.0.122</code>). Do not add a port; the Slicer appends <code>:8002</code> automatically.</li>
+          <li><strong>Test the connection.</strong> The Slicer checks <code>http://&lt;printer&gt;:8002/health</code> before uploading. A failed check reports &ldquo;Could not connect to the Markforged receiver&rdquo;.</li>
+          <li><strong>Upload.</strong> Click <strong>Print</strong>. The Slicer wraps the sliced G-code into a Mark Two <code>.mfp</code> container and POSTs it to <code>/print?name=&lt;job&gt;.mfp</code>. The controller queues the job and starts it; the touch UI Home screen then shows progress and controls.</li>
+        </ol>
+        <div class="callout">
+          <strong class="title">What gets uploaded</strong>
+          <p>The temporary G-code is left untouched on your PC; a copy is wrapped into the <code>.mfp</code> container (gzip-compressed records) and uploaded with a forced <code>.mfp</code> extension. The printer stores and auto-starts <code>.mfp</code> jobs. Upload progress and any HTTP error from the printer appear in the Slicer dialog.</p>
+        </div>
+
+        <h2 id="troubleshooting">Troubleshooting</h2>
+        <details>
+          <summary>&ldquo;Could not connect to the Markforged receiver&rdquo;</summary>
+          <p>The Slicer could not reach <code>http://&lt;printer&gt;:8002/health</code>. Check the printer is powered and on the same network, the address has no <code>http://</code> path or extra port, and the OpenMark controller is running. From another machine, open <code>http://&lt;printer&gt;:8002/api/v1/health</code> in a browser.</p>
+        </details>
+        <details>
+          <summary>The printer rejects the file or returns an HTTP error</summary>
+          <p>The controller validates uploads and checks free storage before accepting a job. Confirm the printer is running the OpenMark image, check available storage on the printer, and look at the error text shown in the Slicer dialog. A running job normally queues the new one rather than rejecting it.</p>
+        </details>
+        <details>
+          <summary>Slicing warns about the cooling fan or unsupported features</summary>
+          <p>The Mark Two's plastic extruder has no conventional part-cooling fan. Warnings such as &ldquo;No cooling fan&rdquo; in the results panel are expected for the Mark Two profile; review them but they do not by themselves prevent printing.</p>
+        </details>
+        <details>
+          <summary>Windows still launches an old <code>orca-slicer.exe</code></summary>
+          <p>Remove the old desktop/start-menu shortcut and use the <strong>OpenMark Slicer</strong> shortcut created by the current installer, which targets <code>OpenMarkSlicer.exe</code>. You can also check the install folder for the new executable.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="20"><span>OpenMark</span></a>
+        <p>An independent open-source slicer, controller, touch UI and printer image for the Markforged Mark Two.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Documentation</h4>
+          <a href="printer.html">Printer image &amp; install</a>
+          <a href="touch-ui.html">Touch UI guide</a>
+          <a href="slicer.html">Slicer guide</a>
+          <a href="reference.html">Architecture &amp; API</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <a href="downloads.html">Downloads</a>
+          <a href="https://github.com/OpenMarkProject/resources/releases">GitHub Releases</a>
+          <a href="https://github.com/OpenMarkProject/OpenMarkProject.github.io">Site source</a>
+        </div>
+      </div>
+    </div>
+    <div class="fineprint">Markforged and Mark Two are trademarks of Markforged, Inc. OpenMark is an independent project and is not affiliated with or endorsed by Markforged. OpenMark Slicer is derived from OrcaSlicer (AGPL-3.0); third-party components remain under their respective licenses.</div>
+  </div>
+</footer>
+</body>
+</html>

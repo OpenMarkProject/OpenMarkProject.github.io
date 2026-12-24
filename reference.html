@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture &amp; API reference — OpenMark</title>
+<meta name="description" content="Technical reference for OpenMark: system architecture, controller HTTP API, legacy compatibility routes, authentication, serial protocol, .mfp containers and touch UI runtime.">
+<meta name="theme-color" content="#080D12">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="34" height="23"><span>OpenMark</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="slicer.html">Slicer</a>
+      <a href="printer.html">Printer image</a>
+      <a href="touch-ui.html">Touch UI</a>
+      <a href="reference.html" aria-current="page">Reference</a>
+      <a href="faq.html">FAQ</a>
+      <a class="nav-cta" href="downloads.html">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="index.html">Home</a> / Reference</div>
+      <h1>Architecture &amp; API reference</h1>
+      <p class="lead">How the OpenMark pieces fit together, the controller's HTTP/JSON API, the compatibility routes used by the Slicer, and the serial and <code>.mfp</code> formats underneath.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap doc-layout">
+      <aside class="toc" aria-label="On this page">
+        <h4>On this page</h4>
+        <a href="#architecture">Architecture</a>
+        <a href="#components">Components</a>
+        <a href="#controller">Controller</a>
+        <a href="#api">HTTP API v1</a>
+        <a href="#compat">Compatibility routes</a>
+        <a href="#auth">Auth &amp; errors</a>
+        <a href="#serial">Serial protocol</a>
+        <a href="#mfp">.mfp container</a>
+        <a href="#runtime">Touch UI runtime</a>
+        <a href="#limits">Limits &amp; scope</a>
+      </aside>
+
+      <div class="doc-body">
+        <h2 id="architecture">Architecture</h2>
+        <p>OpenMark separates concerns into a desktop slicer, a printer-side controller and UI, and a checksummed serial link to the printer's motion/thermal firmware.</p>
+        <pre><code>┌──────────────────────┐        HTTP :8002         ┌──────────────────────────────┐
+│  OpenMark Slicer     │  POST /print (.mfp)  ───▶ │  OpenMark controller         │
+│  (Windows desktop)   │  GET /health         ◀─── │  (BeagleBone, Python 3.11)   │
+└──────────────────────┘                           │  · exclusive serial owner    │
+                                                   │  · job queue + state machine │
+┌──────────────────────┐        HTTP :8002         │  · /api/v1 + legacy routes   │
+│  OpenMark touch UI   │  GET /api/v1/state   ◀─── │  · serves /ui/ static app    │
+│  (480×272 panel)     │  POST actions        ───▶ └──────────────┬───────────────┘
+└──────────────────────┘                                          │ /dev/ttyO0, 115200 8N1
+                                                                  ▼
+                                                   ┌──────────────────────────────┐
+                                                   │  Printer serial firmware     │
+                                                   │  motion · heaters · fibre    │
+                                                   └──────────────────────────────┘</code></pre>
+        <p>The controller is the single owner of the serial port. Both the Slicer and the touch UI (and any script or legacy client) talk to the controller over HTTP &mdash; never directly to the serial link.</p>
+
+        <h2 id="components">Components</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Component</th><th>Role</th></tr></thead>
+            <tbody>
+              <tr><td><strong>OpenMark Slicer</strong></td><td>Desktop slicer (OrcaSlicer-based) with Mark Two profiles, fibre inlay toolpaths and a Markforged print host that uploads <code>.mfp</code> jobs.</td></tr>
+              <tr><td><strong>OpenMark controller</strong></td><td>Printer-side daemon: serial arbiter, job queue/state machine, telemetry, tuning, filament workflow, diagnostics, HTTP API and static UI hosting.</td></tr>
+              <tr><td><strong>OpenMark touch UI</strong></td><td>Static HTML/CSS/JS single-page app at <code>/ui/</code>; no build step and no runtime dependencies.</td></tr>
+              <tr><td><strong>Protocol library</strong></td><td>Host-side serial framing and reply parsing: checksums, typed reply messages, firmware error codes and reply formats.</td></tr>
+              <tr><td><strong>Serial bridge</strong></td><td>Raw termios transport, ack timeout policy and job streamer used by the controller on the printer.</td></tr>
+              <tr><td><strong>Simulator</strong></td><td>Virtual printer and host session for testing jobs, telemetry, faults and protocol behaviour without hardware.</td></tr>
+              <tr><td><strong>MFP library</strong></td><td>Decode, inspect and encode Markforged <code>.mfp</code> print-job containers.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted">Development repositories are private at this stage; public releases ship compiled builds only.</p>
+
+        <h2 id="controller">Controller</h2>
+        <ul>
+          <li><strong>Exclusive serial ownership:</strong> an exclusive lock plus <code>TIOCEXCL</code> on <code>/dev/ttyO0</code>; a second opener is refused. On the printer the unit runs as root with the controller owning the serial link at 115200 baud, 8N1.</li>
+          <li><strong>Job queue:</strong> persisted under the controller root. Job states include <code>uploading</code>, <code>queued</code>, <code>preparing</code>, <code>heating</code>, <code>printing</code>, <code>paused</code>, <code>cancelling</code>, and terminal <code>completed</code>, <code>failed</code>, <code>cancelled</code> or <code>interrupted</code>. Only one job is active at a time; jobs found active after a crash/restart become <code>interrupted</code> and are never auto-resumed.</li>
+          <li><strong>Pause, resume, cancel:</strong> pause stops before the next command is sent; resume continues the stream; cancel aborts with <code>M112</code> without waiting for an <code>ok</code> (the firmware replies <code>killed</code> and resets).</li>
+          <li><strong>Telemetry &amp; events:</strong> state snapshots include serial health, temperatures, position, active job, queue and filament state. Job/controller events are appended to <code>state/events.jsonl</code>.</li>
+          <li><strong>Storage safety:</strong> validated uploads (size and free-space limits), bounded rotating serial wire logs, and atomic config writes.</li>
+          <li><strong>On-printer paths:</strong> root <code>/home/markforged/openmark</code> with <code>config/</code>, <code>jobs/</code>, <code>state/</code>, <code>logs/</code>; UI files in <code>/home/markforged/omsrc/touch-ui/</code>; runtime in <code>/home/markforged/py311/</code>; dependencies in <code>/home/markforged/omsrc/</code>.</li>
+        </ul>
+
+        <h2 id="api">HTTP API v1</h2>
+        <p>All endpoints return JSON except <code>/health</code> (plain text) and <code>/ui/*</code> (static files). JSON errors have the shape <code>{"error": {"code", "message", "retryable", "current_state"}}</code>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Method</th><th>Path</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td>GET</td><td><code>/api/v1/health</code></td><td>Readiness, checks, controller/API version</td></tr>
+              <tr><td>GET</td><td><code>/api/v1/state</code></td><td>Canonical snapshot: serial, job, queue, temperatures, position, fault, filament, capabilities</td></tr>
+              <tr><td>GET</td><td><code>/api/v1/diagnostics</code></td><td>Diagnostics bundle shown in the touch UI</td></tr>
+              <tr><td>GET</td><td><code>/api/v1/keys</code></td><td>Physical panel key states/press counters</td></tr>
+              <tr><td>GET</td><td><code>/api/v1/jobs</code></td><td>List all jobs</td></tr>
+              <tr><td>POST</td><td><code>/api/v1/jobs?name=x.mfp</code></td><td>Upload body as <code>.mfp</code> or <code>.gcode</code> and queue it (201)</td></tr>
+              <tr><td>GET</td><td><code>/api/v1/jobs/{id}</code></td><td>Fetch one job</td></tr>
+              <tr><td>DELETE</td><td><code>/api/v1/jobs/{id}</code></td><td>Delete a non-active job and its artifacts</td></tr>
+              <tr><td>POST</td><td><code>/api/v1/jobs/{id}/start</code></td><td>Start a queued job</td></tr>
+              <tr><td>POST</td><td><code>/api/v1/jobs/{id}/pause</code></td><td>Pause at the next command boundary</td></tr>
+              <tr><td>POST</td><td><code>/api/v1/jobs/{id}/resume</code></td><td>Resume a paused job</td></tr>
+              <tr><td>POST</td><td><code>/api/v1/jobs/{id}/cancel</code></td><td>Cancel a queued/active job (sends <code>M112</code> if active)</td></tr>
+              <tr><td>POST</td><td><code>/api/v1/jobs/self/{action}</code></td><td>Controller self actions used by the UI: <code>home</code>, <code>move:x+</code>, <code>babystep:z+</code>, <code>temp:H0:S220</code>, <code>cooldown</code>, &hellip;</td></tr>
+              <tr><td>GET</td><td><code>/api/v1/events?since=N&amp;limit=M</code></td><td>Controller/job event log</td></tr>
+              <tr><td>GET / PUT</td><td><code>/api/v1/config</code></td><td>Read effective config (token masked) / update settings such as <code>printer_name</code></td></tr>
+              <tr><td>GET</td><td><code>/api/v1/tune</code></td><td>Current tuning values (from the settings dump)</td></tr>
+              <tr><td>POST</td><td><code>/api/v1/tune</code></td><td>Apply a tuning command (M201, M203, M204, M205, M206, M218, M220, M221, M301, M425, M900, M920, M305, &hellip;)</td></tr>
+              <tr><td>GET / POST</td><td><code>/api/v1/tune/autotune</code></td><td>Read autotune status / start PID autotune (M303)</td></tr>
+              <tr><td>POST</td><td><code>/api/v1/tune/autotune/cancel</code></td><td>Cancel autotune and turn heaters off</td></tr>
+              <tr><td>GET</td><td><code>/api/v1/filament</code></td><td>Filament-change workflow status</td></tr>
+              <tr><td>POST</td><td><code>/api/v1/filament/start</code></td><td>Start filament change (optional JSON payload: tool, lengths, temp, park)</td></tr>
+              <tr><td>POST</td><td><code>/api/v1/filament/confirm</code></td><td>Operator confirmed filament replacement; load and resume</td></tr>
+              <tr><td>POST</td><td><code>/api/v1/filament/cancel</code></td><td>Cancel the filament change</td></tr>
+              <tr><td>GET</td><td><code>/api/v1/storage/files</code></td><td>List printable files on the printer's <code>MARKFORGED</code> storage</td></tr>
+              <tr><td>POST</td><td><code>/api/v1/storage/import?name=</code></td><td>Import a printer storage file into the job queue</td></tr>
+              <tr><td>POST</td><td><code>/api/v1/fault/ack</code></td><td>Acknowledge/clear an active fault</td></tr>
+              <tr><td>GET</td><td><code>/ui/</code>, <code>/ui/*</code></td><td>Serve the static touch UI (path-traversal guarded)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="compat">Compatibility routes</h2>
+        <p>These routes mirror the stock printer host API so the Slicer and older tools keep working:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Method</th><th>Route</th><th>Behaviour</th></tr></thead>
+            <tbody>
+              <tr><td>GET</td><td><code>/health</code></td><td>Plain-text <code>ok</code> (used by the Slicer print host test)</td></tr>
+              <tr><td>GET</td><td><code>/status</code></td><td>Legacy JSON status summary</td></tr>
+              <tr><td>POST</td><td><code>/print?name=job.mfp</code></td><td>Upload and <strong>auto-start</strong> the job (what OpenMark Slicer calls)</td></tr>
+              <tr><td>POST</td><td><code>/upload?name=job.mfp</code></td><td>Upload and queue without starting</td></tr>
+              <tr><td>DELETE</td><td><code>/print?name=job.mfp</code></td><td>Remove jobs with that name</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="auth">Auth &amp; errors</h2>
+        <ul>
+          <li><strong>Optional API token:</strong> when <code>api_token</code> is configured, requests must send <code>X-API-Token: &lt;token&gt;</code> or <code>Authorization: Bearer &lt;token&gt;</code>. Exempt routes: <code>/health</code>, <code>/api/v1/health</code> and <code>/ui/*</code>.</li>
+          <li><strong>Default:</strong> the shipped image starts with an empty token, so any device on the LAN can reach the API. For untrusted networks, set an <code>api_token</code> in the controller config before exposing port 8002.</li>
+          <li><strong>Errors:</strong> HTTP status plus <code>{"error": {"code", "message", "retryable", "current_state"}}</code>. Common codes include <code>ACTION_INVALID</code>, <code>FILAMENT_BUSY</code>, <code>FILAMENT_NOT_READY</code>, <code>NOT_FOUND</code> and <code>AUTH_REQUIRED</code>.</li>
+          <li><strong>No TLS:</strong> the controller serves plain HTTP; use it on a trusted LAN or put it behind your own reverse proxy if you need encryption.</li>
+        </ul>
+
+        <h2 id="serial">Serial protocol</h2>
+        <ul>
+          <li><strong>Framing:</strong> each command line is followed by <code>*</code> and a two-digit lowercase hex checksum (XOR of the line bytes, mixed with the line length, modulo 256). A missing or wrong checksum gets <code>checksumfail</code>.</li>
+          <li><strong>Flow control:</strong> one command in flight at a time; the host waits for the firmware acknowledgement (<code>ok</code>) before sending the next line. Comments are acknowledged but stripped by the bridge to save serial time.</li>
+          <li><strong>Abort:</strong> <code>M112</code> is written immediately and is answered with <code>killed</code> followed by a reset &mdash; never <code>ok</code>. That is why cancel does not wait for a normal acknowledgement.</li>
+          <li><strong>Timeout policy:</strong> two-stage acknowledgement timeout (1200 s warning, 1800 s final), with an infinite-timeout whitelist for long-running commands such as <code>M109</code>, <code>G28</code>, <code>G29</code>, <code>G4</code> and <code>M70</code>.</li>
+          <li><strong>Telemetry:</strong> position/state replies (for example <code>M114</code> and <code>M113</code>), heater/status lines, heartbeats and structured error reports are parsed into the controller's canonical snapshot. Firmware error reports use state-word bits to classify errors and warnings.</li>
+          <li><strong>Dialect:</strong> Mark Two G/M-code conventions including arc moves, homing, work coordinates, heater/fan control, tool changes, fibre prime/cut (<code>M240</code>, <code>281</code>/<code>M281</code>), backlash (<code>M425</code>), persistence (<code>M500</code>/<code>M501</code>/<code>M503</code>) and filament change (<code>M600</code>). Unimplemented codes are acknowledged with <code>ok</code> by the firmware.</li>
+        </ul>
+
+        <h2 id="mfp">.mfp container</h2>
+        <p>Markforged print jobs use a <code>.mfp</code> file. OpenMark treats it as an inspectable container:</p>
+        <ol>
+          <li>The file is <strong>gzip-compressed</strong>.</li>
+          <li>The inner payload is newline-separated records; each record is <strong>base64 of record text XOR-ed with a repeating 16-byte key</strong>. An empty record is an empty line.</li>
+          <li>The decoded text is G-code-like: <code>;Key:Value</code> header comment lines followed by directives and G-code. Header schema varies by generation (from a few lines to about twenty).</li>
+          <li>Re-encoding every bundled sample reproduces the inner text byte for byte. The Slicer wraps sliced G-code into a Mark Two <code>.mfp</code> container on upload; the controller decodes uploads, queues them and streams the commands.</li>
+        </ol>
+
+        <h2 id="runtime">Touch UI runtime</h2>
+        <ul>
+          <li><strong>Display:</strong> 4.3&Prime; LCD at 480&times;272 landscape, driven full-screen by the stock nw.js 29 runtime (Chromium 29).</li>
+          <li><strong>Compatibility constraints:</strong> the CSS uses prefixed flexbox (no unprefixed <code>display:flex</code>, no CSS grid/gap/<code>inset</code>), and the JavaScript is ES2017-safe (no optional chaining or nullish coalescing).</li>
+          <li><strong>Layout:</strong> 50 px right gutter reserved when scroll arrows are shown, leaving 424 px for content; touch targets are sized for fingers (arrows 44 px wide, primary buttons at least 44&ndash;48 px tall).</li>
+          <li><strong>Brand:</strong> background <code>#080D12</code>, text <code>#F7FAFC</code>, accent <code>#16C6D5</code>.</li>
+          <li><strong>Polling:</strong> state every 1.5 s, panel keys every 300 ms, job list every 6 s (plus manual Refresh), clock every 10 s. Requests retry briefly on failure.</li>
+        </ul>
+
+        <h2 id="limits">Limits &amp; scope</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Area</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Printer model</td><td>Markforged Mark Two. Metal X is not supported.</td></tr>
+              <tr><td>Bed leveling</td><td>Manual procedure guided by the touch UI; automatic probing (G29) is not implemented.</td></tr>
+              <tr><td>Motherboard firmware</td><td>Not included in the eMMC image; the image updates the BeagleBone host stack only.</td></tr>
+              <tr><td>Cloud / remote access</td><td>None. Everything is local to your network; no account or cloud service is required.</td></tr>
+              <tr><td>Security</td><td>Plain HTTP, optional shared token. Run on a trusted LAN and change default passwords.</td></tr>
+              <tr><td>Release artifacts</td><td>Compiled Windows Slicer installer and the printer eMMC image. Development sources are private at this time.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted">OpenMark is an independent clean-room project. Markforged and Mark Two are trademarks of Markforged, Inc. This project is not affiliated with or endorsed by Markforged.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="20"><span>OpenMark</span></a>
+        <p>An independent open-source slicer, controller, touch UI and printer image for the Markforged Mark Two.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Documentation</h4>
+          <a href="printer.html">Printer image &amp; install</a>
+          <a href="touch-ui.html">Touch UI guide</a>
+          <a href="slicer.html">Slicer guide</a>
+          <a href="reference.html">Architecture &amp; API</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <a href="downloads.html">Downloads</a>
+          <a href="https://github.com/OpenMarkProject/resources/releases">GitHub Releases</a>
+          <a href="https://github.com/OpenMarkProject/OpenMarkProject.github.io">Site source</a>
+        </div>
+      </div>
+    </div>
+    <div class="fineprint">Markforged and Mark Two are trademarks of Markforged, Inc. OpenMark is an independent project and is not affiliated with or endorsed by Markforged. Third-party components remain under their respective licenses.</div>
+  </div>
+</footer>
+</body>
+</html>

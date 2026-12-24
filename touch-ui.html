@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Touch UI guide — OpenMark</title>
+<meta name="description" content="User guide for the OpenMark touch UI on the Mark Two's 480x272 panel: Home, Jobs, Control, Tune, Settings, scroll arrows, dialogs and panel keys.">
+<meta name="theme-color" content="#080D12">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="34" height="23"><span>OpenMark</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="slicer.html">Slicer</a>
+      <a href="printer.html">Printer image</a>
+      <a href="touch-ui.html" aria-current="page">Touch UI</a>
+      <a href="reference.html">Reference</a>
+      <a href="faq.html">FAQ</a>
+      <a class="nav-cta" href="downloads.html">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="index.html">Home</a> / Touch UI guide</div>
+      <h1>OpenMark touch UI</h1>
+      <p class="lead">A touch-first control panel for the Mark Two's 4.3&Prime; 480&times;272 display. Five bottom tabs, large hit targets, confirmations before anything moves or heats, and custom hold-to-repeat scroll arrows that replace tiny scrollbars.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap doc-layout">
+      <aside class="toc" aria-label="On this page">
+        <h4>On this page</h4>
+        <a href="#overview">Overview</a>
+        <a href="#topbar">Splash &amp; top bar</a>
+        <a href="#home">Home</a>
+        <a href="#jobs">Jobs</a>
+        <a href="#control">Control</a>
+        <a href="#tune">Tune</a>
+        <a href="#advanced">Advanced tuning</a>
+        <a href="#settings">Settings</a>
+        <a href="#scroll">Scroll arrows</a>
+        <a href="#keys">Panel keys</a>
+        <a href="#dialogs">Dialogs &amp; feedback</a>
+        <a href="#screens">Screenshot gallery</a>
+      </aside>
+
+      <div class="doc-body">
+        <h2 id="overview">Overview</h2>
+        <div class="badge-row"><span class="pill">480 &times; 272</span><span class="pill">Touch-first</span><span class="pill">Served at /ui/</span></div>
+        <p>The touch UI is a static single-page app served by the OpenMark controller at <code>http://&lt;printer&gt;:8002/ui/</code> and shown full-screen on the printer's panel by the kiosk runtime. It is written in plain HTML, CSS and ES2017-safe JavaScript with no build step and no runtime dependencies, so it also runs in a desktop browser for demos.</p>
+        <ul>
+          <li><strong>Navigation:</strong> five bottom tabs &mdash; <strong>Home</strong>, <strong>Jobs</strong>, <strong>Control</strong>, <strong>Tune</strong>, <strong>Settings</strong>.</li>
+          <li><strong>Live data:</strong> printer state is polled from <code>/api/v1/state</code> every 1.5 seconds; the job list refreshes periodically (tap <strong>Refresh</strong> on Jobs for an immediate update).</li>
+          <li><strong>Kiosk mode:</strong> on the printer the UI is loaded with <code>?kiosk=1</code>, which hides the mouse pointer. Open the same URL without the parameter in a desktop browser to test with a cursor. Append <code>?api=http://host:8002</code> to point a locally opened UI at a controller.</li>
+          <li><strong>Safety first:</strong> motion, heating, cooling, fibre, tuning writes and destructive job actions are all behind confirmation dialogs.</li>
+        </ul>
+        <p class="small muted">The screenshots on this page were captured at 480&times;272 against the OpenMark mock controller with demo data.</p>
+
+        <h2 id="topbar">Splash &amp; top bar</h2>
+        <div class="gallery-2">
+          <figure class="shot">
+            <img src="assets/screenshots/touch-splash.png" alt="OpenMark boot splash with logo and OpenMark connecting text" loading="lazy">
+            <figcaption>Boot splash while the controller connects.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/screenshots/touch-home.png" alt="OpenMark Home screen with an active print job" loading="lazy">
+            <figcaption>Home screen: active job, progress, temperatures and position.</figcaption>
+          </figure>
+        </div>
+        <ul>
+          <li><strong>Splash:</strong> shows the OpenMark logo and &ldquo;OpenMark connecting&hellip;&rdquo;. It stays visible through the connecting phase and is dismissed only once the controller reports a connected serial link, then fades out over 0.4 s. If the controller cannot be reached, the top bar goes offline instead.</li>
+          <li><strong>Top bar:</strong> OpenMark brand, printer name, two status dots (controller link and serial/printer link &mdash; green when healthy, red when down), a state label (<code>PRINTING</code>, <code>PAUSED</code>, <code>QUEUED</code>, <code>FAULT</code>, <code>IDLE</code> or <code>OFFLINE</code>) and the clock.</li>
+        </ul>
+
+        <h2 id="home">Home</h2>
+        <p>Home is the status and active-job screen.</p>
+        <ul>
+          <li><strong>Job panel:</strong> active job name, a progress bar with percentage, current nozzle temperature and live X/Y/Z position. With no active job it shows &ldquo;No active job&rdquo;.</li>
+          <li><strong>Pause / Resume:</strong> Pause is enabled while printing; Resume is enabled while paused. Both act on the active job and show a toast when accepted.</li>
+          <li><strong>Filament:</strong> starts the guided filament-change workflow. The button is enabled when no active job is present; the controller also supports pausing an active print first when the workflow is started through the API. After confirming, the controller drains if needed, heats the tool, unloads old filament, shows <em>&ldquo;Filament removed. Replace it, then Confirm.&rdquo;</em> and waits; after you replace the filament and tap <strong>Confirm</strong>, it loads and resumes. <strong>Cancel</strong> aborts the change; <strong>Close</strong> hides the overlay.</li>
+          <li><strong>Cancel:</strong> asks &ldquo;Cancel the active job?&rdquo; and aborts via the controller (which sends the emergency-stop command over serial).</li>
+          <li><strong>Fault banner:</strong> if the controller reports a fault, a banner with the fault code and message appears with an <strong>Acknowledge</strong> button. Confirming asks the controller to clear the fault; the toast reports whether it cleared.</li>
+        </ul>
+
+        <h2 id="jobs">Jobs</h2>
+        <ul>
+          <li><strong>Printer Files</strong> opens the on-printer storage browser for the <code>MARKFORGED</code> partition. It lists <code>.mfp</code> and <code>.gcode</code> files found at the printer; tap a file to import it into the job queue, then <strong>Refresh</strong> or <strong>Close</strong>. This is how you can re-run a job already stored on the printer without a PC.</li>
+          <li><strong>Refresh</strong> immediately reloads the queue from <code>/api/v1/jobs</code>.</li>
+          <li><strong>Job list:</strong> each row shows the job name, state, line count and state badge. <strong>Queued</strong> jobs have a <strong>Start</strong> button (with confirmation); <strong>completed</strong>, <strong>failed</strong> and <strong>cancelled</strong> jobs have a <strong>Delete</strong> button (with confirmation).</li>
+          <li>The active job (printing/paused) is controlled from Home; only one job is active at a time.</li>
+        </ul>
+
+        <h2 id="control">Control</h2>
+        <figure class="shot shot-panel" style="margin-bottom:1.2rem">
+          <img src="assets/screenshots/touch-control.png" alt="OpenMark Control screen with jog pad, position, temperatures and heater controls" loading="lazy">
+          <figcaption>Control: jog pad, Z babysteps, live readouts, heater targets and bed-level notes.</figcaption>
+        </figure>
+        <ul>
+          <li><strong>Jog pad:</strong> ▲ / ▼ move the X axis, ◀ / ▶ move the Y axis, and the centre ⌂ homes the axes. <strong>Z−</strong> and <strong>Z+</strong> apply a 0.05 mm Z babystep. Every press asks for confirmation first.</li>
+          <li><strong>Readouts:</strong> current X/Y/Z position and nozzle / fibre / bed temperatures.</li>
+          <li><strong>Nozzle target &amp; Fibre target:</strong> tap a value field to open the large on-screen number pad (up to 3 digits, 0&ndash;300). Press <strong>Set</strong> to apply; the target is confirmed and sent to the matching hotend (H0 nozzle, H1 fibre).</li>
+          <li><strong>Cool:</strong> confirms &ldquo;Turn both heaters off?&rdquo; and sets both targets to zero.</li>
+          <li><strong>Bed Level:</strong> opens a short manual procedure overlay &mdash; move the nozzle under each of the three points (X0 Y132, X300 Y132, X150 Y10), adjust the spring bed by hand until level, then press <strong>OK</strong>. It does not run automatic probing.</li>
+        </ul>
+
+        <h2 id="tune">Tune</h2>
+        <div class="gallery-2">
+          <figure class="shot">
+            <img src="assets/screenshots/touch-tune.png" alt="Tune screen with a four-column grid of large M-code buttons and scroll arrows" loading="lazy">
+            <figcaption>Tune: big M-code buttons and the custom scroll arrows in the right gutter.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/screenshots/touch-tune-scrolled.png" alt="Tune screen scrolled to the bottom with the down scroll arrow dimmed" loading="lazy">
+            <figcaption>Tune scrolled to the bottom: the down arrow dims at the end of the list.</figcaption>
+          </figure>
+        </div>
+        <p>Tune exposes the printer's motion and extrusion settings as a grid of 13 large buttons. Tapping a code opens an editor pre-filled with the printer's current values (read from the controller's settings dump).</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Button</th><th>What it adjusts</th></tr></thead>
+            <tbody>
+              <tr><td><code>M201</code> Max accel</td><td>Maximum acceleration per axis</td></tr>
+              <tr><td><code>M203</code> Max feed</td><td>Maximum feedrate per axis</td></tr>
+              <tr><td><code>M204</code> Accel</td><td>Print and retract/travel acceleration</td></tr>
+              <tr><td><code>M205</code> Jerk</td><td>Minimum feedrate and XY/Z/E jerk limits</td></tr>
+              <tr><td><code>M206</code> Home off</td><td>Home offset per axis (optional additive <code>D</code>)</td></tr>
+              <tr><td><code>M218</code> Tool off</td><td>Tool (nozzle/fibre) offsets, per tool</td></tr>
+              <tr><td><code>M220</code> Speed %</td><td>Global speed factor</td></tr>
+              <tr><td><code>M221</code> Flow %</td><td>Global extrusion flow factor</td></tr>
+              <tr><td><code>M301</code> PID</td><td>Hotend PID gains, per tool</td></tr>
+              <tr><td><code>M425</code> Backlash</td><td>Backlash correction flag (<code>F</code>), smoothing (<code>S</code>) and X/Y/Z backlash</td></tr>
+              <tr><td><code>M900</code> Advance K</td><td>Linear-advance K factor</td></tr>
+              <tr><td><code>M920</code> Steps/mm</td><td>Steps per unit per axis</td></tr>
+              <tr><td><strong>Advanced</strong></td><td>Thermistor selection and PID autotune</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>Editing:</strong> fields show current values; blank fields are left unchanged. Values are range-checked before sending (for example tool 0&ndash;3, acceleration limits, percentage bounds). <strong>M206</strong> offers an additive <code>D</code> checkbox; <strong>M218</strong> and <strong>M301</strong> show a tool selector.</li>
+          <li><strong>Writing:</strong> press <strong>Write</strong>, check the confirmation summary (the exact command that will be sent), then confirm. <strong>Cancel</strong> with unsaved edits asks &ldquo;You will lose these changes?&rdquo;.</li>
+          <li><strong>Scrolling:</strong> the 4-column grid is taller than the panel, so the custom scroll arrows appear on the right. The grid is sized to 4 &times; 100 px buttons so it fits the 424 px content area beside the arrow gutter.</li>
+        </ul>
+
+        <h2 id="advanced">Advanced tuning</h2>
+        <figure class="shot shot-panel" style="margin-bottom:1.2rem">
+          <img src="assets/screenshots/touch-advanced.png" alt="Advanced tuning overlay with thermistor switches and PID autotune controls" loading="lazy">
+          <figcaption>Advanced: hotend thermistor selection and M303 PID autotune.</figcaption>
+        </figure>
+        <ul>
+          <li><strong>Hotend thermistors:</strong> toggle Nozzle (H0) or Fibre (H1) between <strong>PT1000</strong> and <strong>NTC 100K 3950</strong>. Each change asks for confirmation and applies <code>M305</code>. Match the physical sensor &mdash; a wrong selection misreads temperature.</li>
+          <li><strong>PID autotune (M303):</strong> set a target temperature (50&ndash;260 &deg;C, default 220) for H0 or H1 and press <strong>Start</strong>. The hotend heats for several minutes through several cycles; the status line shows phase, cycle, temperature and power. When finished, the new PID gains are applied. <strong>Cancel Autotune</strong> stops the cycle and turns the heaters off (with confirmation).</li>
+        </ul>
+
+        <h2 id="settings">Settings</h2>
+        <figure class="shot shot-panel" style="margin-bottom:1.2rem">
+          <img src="assets/screenshots/touch-settings.png" alt="Settings screen showing printer name, controller, serial, firmware and diagnostics" loading="lazy">
+          <figcaption>Settings: printer name, version readouts, diagnostics and built-in scroll arrows.</figcaption>
+        </figure>
+        <ul>
+          <li><strong>Printer name:</strong> edit the name shown in the top bar and press <strong>Save</strong>. The name is stored in the controller configuration.</li>
+          <li><strong>Controller / Serial / Firmware:</strong> read-only information including the configured serial device and baud, firmware name and version.</li>
+          <li><strong>Diagnostics:</strong> opens a scrollable overlay with the controller's JSON diagnostics (health, serial state, job manager, storage). Close it with <strong>Close</strong> or the panel Back button.</li>
+        </ul>
+
+        <h2 id="scroll">Custom scroll arrows</h2>
+        <p>Default scrollbars are hidden: on a 480&times;272 touch panel they are far too small to grab. Instead, whenever the active screen overflows vertically, two large arrow buttons appear in a fixed right-hand gutter above the bottom navigation.</p>
+        <ul>
+          <li><strong>Tap once</strong> to scroll one step; <strong>press and hold</strong> to repeat every 140 ms. Each step is at least 60 px or 60% of the visible area, whichever is larger.</li>
+          <li><strong>Disabled at the ends:</strong> the up arrow dims at the top and the down arrow dims at the bottom. When the screen fits without scrolling (for example Home), the arrows hide automatically.</li>
+          <li><strong>Correct target:</strong> the Jobs list and Settings list scroll themselves when they overflow; other screens (such as Tune) scroll the whole screen. The arrows follow whichever element actually overflows.</li>
+          <li><strong>Space reserved:</strong> when arrows are shown, the screen reserves a 50 px right gutter so content never sits underneath them.</li>
+          <li><strong>Physical keys too:</strong> the panel's Up/Down buttons scroll the same target, so Tune is keyboard-scrollable as well.</li>
+        </ul>
+
+        <h2 id="keys">Physical panel keys</h2>
+        <p>If the printer's five panel inputs are wired and reported by the controller, the UI polls them several times a second and maps them to actions:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Key</th><th>Normal screen</th><th>Dialog / overlay open</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Up / Down</strong></td><td>Scroll the active screen (same target as the scroll arrows)</td><td>&mdash;</td></tr>
+              <tr><td><strong>Back</strong></td><td>Previous tab in the order Home &rarr; Jobs &rarr; Control &rarr; Tune &rarr; Settings (wraps)</td><td>Cancel / close the dialog, overlay or number pad</td></tr>
+              <tr><td><strong>Select</strong></td><td>Next tab (wraps)</td><td>Confirm / accept (dialog Yes, number pad OK, etc.)</td></tr>
+              <tr><td><strong>Confirm</strong> (short press)</td><td>Pause a printing job, or resume a paused job</td><td>Confirm the dialog or overlay</td></tr>
+              <tr><td><strong>Confirm</strong> (hold 1.5 s)</td><td>Cancel the active job (with confirmation)</td><td>Back / cancel the overlay</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="dialogs">Dialogs &amp; feedback</h2>
+        <div class="gallery-2">
+          <figure class="shot">
+            <img src="assets/screenshots/touch-confirm.png" alt="Confirmation dialog asking Cancel the active job? with No and Yes buttons" loading="lazy">
+            <figcaption>Motion, heater, fibre and destructive actions ask first.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/screenshots/touch-filament.png" alt="Filament change overlay asking the operator to replace filament and confirm" loading="lazy">
+            <figcaption>Filament change pauses for operator confirmation before loading.</figcaption>
+          </figure>
+        </div>
+        <ul>
+          <li><strong>Confirmation dialogs</strong> always offer <strong>No</strong> and <strong>Yes</strong> (Yes is highlighted). A confirmation is required for jogging, homing, babystepping, temperature targets, cooling, bed-level flow, tuning writes, thermistor changes, PID autotune, job start/delete/cancel and filament changes.</li>
+          <li><strong>Toasts</strong> confirm accepted actions for about 2 seconds; error toasts stay longer (4 seconds) and show the controller's error message.</li>
+          <li><strong>Offline handling:</strong> if the controller stops answering, status dots turn red, action buttons disable and the state label shows OFFLINE when there is no known job. The UI keeps polling and recovers automatically.</li>
+        </ul>
+
+        <h2 id="screens">Screenshot gallery</h2>
+        <div class="touch-gallery">
+          <figure class="shot"><img src="assets/screenshots/touch-home.png" alt="Home screen" loading="lazy"><figcaption>Home &mdash; active job overview and quick actions.</figcaption></figure>
+          <figure class="shot"><img src="assets/screenshots/touch-jobs.png" alt="Jobs screen with queue and Printer Files / Refresh toolbar" loading="lazy"><figcaption>Jobs &mdash; printer queue, Printer Files import and Refresh.</figcaption></figure>
+          <figure class="shot"><img src="assets/screenshots/touch-control.png" alt="Control screen" loading="lazy"><figcaption>Control &mdash; jog, homing, babystep and heaters.</figcaption></figure>
+          <figure class="shot"><img src="assets/screenshots/touch-tune-scrolled.png" alt="Tune screen scrolled to the bottom with arrow down disabled" loading="lazy"><figcaption>Tune scrolled to the bottom &mdash; the down arrow dims at the limit.</figcaption></figure>
+          <figure class="shot"><img src="assets/screenshots/touch-settings.png" alt="Settings screen" loading="lazy"><figcaption>Settings &mdash; printer name, versions and diagnostics.</figcaption></figure>
+          <figure class="shot"><img src="assets/screenshots/touch-splash.png" alt="Splash screen" loading="lazy"><figcaption>Splash &mdash; held until the serial link is connected.</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="20"><span>OpenMark</span></a>
+        <p>An independent open-source slicer, controller, touch UI and printer image for the Markforged Mark Two.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Documentation</h4>
+          <a href="printer.html">Printer image &amp; install</a>
+          <a href="touch-ui.html">Touch UI guide</a>
+          <a href="slicer.html">Slicer guide</a>
+          <a href="reference.html">Architecture &amp; API</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <a href="downloads.html">Downloads</a>
+          <a href="https://github.com/OpenMarkProject/resources/releases">GitHub Releases</a>
+          <a href="https://github.com/OpenMarkProject/OpenMarkProject.github.io">Site source</a>
+        </div>
+      </div>
+    </div>
+    <div class="fineprint">Markforged and Mark Two are trademarks of Markforged, Inc. OpenMark is an independent project and is not affiliated with or endorsed by Markforged. Third-party components remain under their respective licenses.</div>
+  </div>
+</footer>
+</body>
+</html>
