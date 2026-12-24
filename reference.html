@@ -56,7 +56,7 @@
         <p>OpenMark separates concerns into a desktop slicer, a printer-side controller and UI, and a checksummed serial link to the printer's motion/thermal firmware.</p>
         <pre><code>┌──────────────────────┐        HTTP :8002         ┌──────────────────────────────┐
 │  OpenMark Slicer     │  POST /print (.mfp)  ───▶ │  OpenMark controller         │
-│  (Windows desktop)   │  GET /health         ◀─── │  (BeagleBone, Python 3.11)   │
+│  (Windows &amp; Linux)  │  GET /health         ◀─── │  (BeagleBone, Python 3.11)   │
 └──────────────────────┘                           │  · exclusive serial owner    │
                                                    │  · job queue + state machine │
 ┌──────────────────────┐        HTTP :8002         │  · /api/v1 + legacy routes   │
@@ -195,7 +195,7 @@
               <tr><td>Motherboard firmware</td><td>Not included in the eMMC image; the image updates the BeagleBone host stack only.</td></tr>
               <tr><td>Cloud / remote access</td><td>None. Everything is local to your network; no account or cloud service is required.</td></tr>
               <tr><td>Security</td><td>Plain HTTP, optional shared token. Run on a trusted LAN and change default passwords.</td></tr>
-              <tr><td>Release artifacts</td><td>Compiled Windows Slicer installer and the printer eMMC image. Development sources are private at this time.</td></tr>
+              <tr><td>Release artifacts</td><td>Compiled OpenMark Slicer builds for Windows and Linux, and the printer eMMC image. Development sources are private at this time.</td></tr>
             </tbody>
           </table>
         </div>

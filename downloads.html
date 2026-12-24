@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Downloads — OpenMark</title>
-<meta name="description" content="Download the latest OpenMark Slicer for Windows and the OpenMark printer eMMC image from the public releases page.">
+<meta name="description" content="Download the latest OpenMark Slicer builds for Windows and Linux, plus the OpenMark printer eMMC image, from the public releases page.">
 <meta name="theme-color" content="#080D12">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
@@ -31,7 +31,7 @@
     <div class="wrap">
       <div class="breadcrumb"><a href="index.html">Home</a> / Downloads</div>
       <h1>Downloads</h1>
-      <p class="lead">OpenMark releases ship compiled binaries only: the Windows Slicer installer and the bootable printer eMMC image. Everything is published on the public releases page.</p>
+      <p class="lead">OpenMark releases ship compiled binaries only: OpenMark Slicer builds for Windows and Linux, and the bootable printer eMMC image. Everything is published on the public releases page.</p>
     </div>
   </section>
 
@@ -59,10 +59,10 @@
           </div>
         </div>
 
-        <h2 id="slicer">1. OpenMark Slicer (Windows)</h2>
+        <h2 id="slicer">1. OpenMark Slicer (Windows &amp; Linux)</h2>
         <div class="card">
-          <h3>OpenMark Slicer installer</h3>
-          <p>The desktop slicer for the Mark Two, derived from OrcaSlicer and packaged with the Markforged printer, filament and process profiles. It installs as <code>OpenMarkSlicer.exe</code> and creates an <strong>OpenMark Slicer</strong> desktop shortcut.</p>
+          <h3>OpenMark Slicer builds</h3>
+          <p>The desktop slicer for the Mark Two, derived from OrcaSlicer and packaged with the Markforged printer, filament and process profiles. Compiled builds are published for Windows and Linux; there is no macOS build. On Windows, setup installs <code>OpenMarkSlicer.exe</code> and creates an <strong>OpenMark Slicer</strong> desktop shortcut.</p>
           <ul class="checks">
             <li>Mark Two 0.4 nozzle machine profile</li>
             <li>Onyx and Carbon Fiber material profiles</li>
@@ -105,7 +105,7 @@ shasum -a 256 path/to/downloaded-file        # macOS</code></pre>
             <thead><tr><th>Item</th><th>Requirement</th></tr></thead>
             <tbody>
               <tr><td>Printer</td><td>Markforged Mark Two with its BeagleBone host board</td></tr>
-              <tr><td>Slicer</td><td>Windows 10 or 11 (x64); compiled Windows build</td></tr>
+              <tr><td>Slicer</td><td>Windows 10 or 11 (x64), or Linux; compiled builds. No macOS build.</td></tr>
               <tr><td>Printer image</td><td>Target boot medium at least 3.56 GiB + a way to write a raw disk image</td></tr>
               <tr><td>Network</td><td>Printer reachable on your LAN; controller HTTP port <code>8002</code></td></tr>
               <tr><td>First-boot safety</td><td>Known-good backup of the original printer image; operator present</td></tr>
@@ -115,7 +115,7 @@ shasum -a 256 path/to/downloaded-file        # macOS</code></pre>
 
         <h2 id="next">Next steps</h2>
         <div class="grid grid-3">
-          <a class="card" href="slicer.html"><h3>Install the Slicer</h3><p>Windows installation, first slice, fibre preview and sending a job.</p></a>
+          <a class="card" href="slicer.html"><h3>Install the Slicer</h3><p>Windows and Linux installation, first slice, fibre preview and sending a job.</p></a>
           <a class="card" href="printer.html"><h3>Flash the printer</h3><p>Write the image, verify the first boot, open the touch UI.</p></a>
           <a class="card" href="touch-ui.html"><h3>Learn the touch UI</h3><p>Screen-by-screen guide to the 480&times;272 panel interface.</p></a>
         </div>

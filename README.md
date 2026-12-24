@@ -24,8 +24,8 @@ GitHub Pages rebuilds automatically. `.nojekyll` disables Jekyll processing.
 - Palette: `#080D12` background, `#F7FAFC` text, `#16C6D5` accent.
 - Link only public destinations: the releases repository
   `https://github.com/OpenMarkProject/resources/releases` (compiled Slicer
-  installer and printer eMMC image) and this site's own source. Development
-  repositories are private and must not be linked.
+  builds for Windows and Linux plus the printer eMMC image) and this site's
+  own source. Development repositories are private and must not be linked.
 - Do not invent release asset filenames; link to the releases page instead.
 - Touch UI screenshots are captured against the mock controller with demo data
   (see `openmark-touch-ui/mock/server.py` and `shoot_ui.py` in scratch space).

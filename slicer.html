@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenMark Slicer — OpenMark</title>
-<meta name="description" content="OpenMark Slicer: an OrcaSlicer-based desktop slicer for the Markforged Mark Two with Onyx and Carbon Fiber profiles, continuous-fibre inlay and direct .mfp upload.">
+<meta name="description" content="OpenMark Slicer: an OrcaSlicer-based desktop slicer for the Markforged Mark Two (Windows and Linux builds) with Onyx and Carbon Fiber profiles, continuous-fibre inlay and direct .mfp upload.">
 <meta name="theme-color" content="#080D12">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
@@ -41,7 +41,7 @@
         <h4>On this page</h4>
         <a href="#overview">Overview</a>
         <a href="#screens">Screenshots</a>
-        <a href="#install">Install on Windows</a>
+        <a href="#install">Install (Windows &amp; Linux)</a>
         <a href="#first-print">Your first slice</a>
         <a href="#fibre">Fibre inlay</a>
         <a href="#send">Sending to the printer</a>
@@ -50,8 +50,8 @@
 
       <div class="doc-body">
         <h2 id="overview">Overview</h2>
-        <div class="badge-row"><span class="pill">Windows build</span><span class="pill">OrcaSlicer-based</span><span class="pill">Direct LAN upload</span></div>
-        <p>OpenMark Slicer is a branded fork of OrcaSlicer configured for the Mark Two. The public release is a compiled Windows installer; it installs the executable <code>OpenMarkSlicer.exe</code> and an <strong>OpenMark Slicer</strong> desktop shortcut. Everything runs locally &mdash; no cloud account, no Eiger connection.</p>
+        <div class="badge-row"><span class="pill">Windows &amp; Linux builds</span><span class="pill">OrcaSlicer-based</span><span class="pill">Direct LAN upload</span></div>
+        <p>OpenMark Slicer is a branded fork of OrcaSlicer configured for the Mark Two. Public releases include compiled builds for Windows and Linux, with no macOS build. On Windows, setup installs <code>OpenMarkSlicer.exe</code> and an <strong>OpenMark Slicer</strong> desktop shortcut. Everything runs locally &mdash; no cloud account, no Eiger connection.</p>
         <ul class="checks">
           <li><strong>Mark Two profiles</strong> &mdash; <code>Mark Two 0.4 nozzle</code> machine, <code>Onyx (Markforged)</code> and <code>Carbon Fiber (Markforged)</code> materials, <code>Mark Two 0.20mm Onyx</code> process.</li>
           <li><strong>Fibre inlay</strong> &mdash; concentric continuous-fibre rings inside the outer walls, with alternating or isotropic layer modes.</li>
@@ -80,25 +80,37 @@
         </div>
         <p class="small muted">These captures come from an early Mark Two test project; its validation warnings remain visible in red rather than being edited out.</p>
 
-        <h2 id="install">Install on Windows</h2>
+        <h2 id="install">Install (Windows &amp; Linux)</h2>
+        <p>Pick the build for your operating system from the <a href="downloads.html">Downloads page</a>. The releases repository publishes compiled Windows and Linux builds; there is no macOS build.</p>
+        <h3>Windows</h3>
         <ol class="steps">
-          <li><strong>Download the installer</strong> from the <a href="downloads.html">Downloads page</a>. It links to the public releases repository; pick the latest Windows installer build.</li>
+          <li><strong>Download the Windows build</strong> from the <a href="downloads.html">Downloads page</a>. It links to the public releases repository; pick the latest Windows installer.</li>
           <li><strong>Verify the file</strong> if the release publishes a SHA-256 checksum (see <a href="downloads.html#verify">Verify a download</a>).</li>
           <li><strong>Run the installer</strong> and follow the NSIS prompts. Setup creates the start-menu and desktop entries named <strong>OpenMark Slicer</strong>, pointing at <code>OpenMarkSlicer.exe</code>.</li>
           <li><strong>Launch OpenMark Slicer</strong> from the desktop shortcut or Start menu. Windows may ask for firewall access only if you later share profiles or use network features; direct upload is an outbound connection to the printer.</li>
         </ol>
+        <h3>Linux</h3>
+        <ol class="steps">
+          <li><strong>Download the Linux build</strong> from the <a href="downloads.html">Downloads page</a>. Use the Linux asset attached to the release (its package format is shown on the release page).</li>
+          <li><strong>Verify the file</strong> against any published SHA-256 checksum.</li>
+          <li><strong>Install or run it</strong> using the method for that package format, then open <strong>OpenMark Slicer</strong>.</li>
+        </ol>
         <div class="callout">
-          <strong class="title">Upgrading from an earlier build</strong>
+          <strong class="title">No macOS build</strong>
+          <p>A macOS release would need a Mac and an Apple Developer account to build and sign it, which the project does not have. Windows and Linux are the supported desktop platforms.</p>
+        </div>
+        <div class="callout">
+          <strong class="title">Upgrading from an earlier Windows build</strong>
           <p>Older development builds used the executable name <code>orca-slicer.exe</code>. After installing a newer build, launch the app through the <strong>OpenMark Slicer</strong> shortcut or <code>OpenMarkSlicer.exe</code> and remove any stale shortcut pointing at the old name.</p>
         </div>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Item</th><th>Supported</th></tr></thead>
             <tbody>
-              <tr><td>Operating system</td><td>Windows 10 / 11 (x64), compiled build</td></tr>
+              <tr><td>Operating system</td><td>Windows 10 / 11 (x64) and Linux, compiled builds. No macOS build.</td></tr>
               <tr><td>Printer connection</td><td>LAN HTTP to the printer on port <code>8002</code></td></tr>
               <tr><td>Printer firmware</td><td>OpenMark printer image (controller + compat endpoints), or stock Markforged host</td></tr>
-              <tr><td>Public download</td><td>Compiled Windows installer from the releases repository</td></tr>
+              <tr><td>Public download</td><td>Compiled Windows and Linux builds from the releases repository</td></tr>
             </tbody>
           </table>
         </div>
