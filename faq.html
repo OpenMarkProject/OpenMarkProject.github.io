@@ -94,6 +94,8 @@
         <p>The Mark Two has no conventional part-cooling fan. OrcaSlicer warns about missing cooling capability on the Mark Two profile; this is expected and does not by itself prevent printing.</p>
         <h3>Why are fibre rings missing on some layers?</h3>
         <p>Check the <strong>Fibre</strong> page in the process settings: fibre inlay may be disabled, the layer mode (Alternating vs Isotropic) changes which layers receive fibre, and rings with corners tighter than <em>Minimum corner radius</em> are intentionally dropped. The Preview shows fibre paths in their own line colour. See <a href="slicer.html#fibre">Fibre inlay</a>.</p>
+        <h3>Why is there no fibre inside the rings?</h3>
+        <p>Concentric rings are the default. Turn on <strong>Fibre infill</strong> on the <strong>Fibre</strong> page to fill the interior of the innermost ring with parallel fibre strands running along the part's long axis; <strong>Fibre infill spacing</strong> sets the gap between strands. On fibre layers the plastic infill inside that interior is removed, and the plastic-only layer between alternating fibre layers seals it.</p>
         <h3>Does <span class="om">Open<span class="om-mark">Mark</span></span> support the Metal X?</h3>
         <p>No. <span class="om">Open<span class="om-mark">Mark</span></span> targets the Markforged Mark Two. Metal X features are out of scope.</p>
 

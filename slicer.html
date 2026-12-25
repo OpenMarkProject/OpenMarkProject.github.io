@@ -54,7 +54,7 @@
         <p><span class="om">Open<span class="om-mark">Mark</span></span> Slicer is a branded fork of OrcaSlicer configured for the Mark Two. Public releases include compiled builds for Windows and Linux, with no macOS build. On Windows, setup installs <code>OpenMarkSlicer.exe</code> and an <strong><span class="om">Open<span class="om-mark">Mark</span></span> Slicer</strong> desktop shortcut. Everything runs locally &mdash; no cloud account, no Eiger connection.</p>
         <ul class="checks">
           <li><strong>Mark Two profiles</strong> &mdash; <code>Mark Two 0.4 nozzle</code> machine, <code>Onyx (Markforged)</code> and <code>Carbon Fiber (Markforged)</code> materials, <code>Mark Two 0.20mm Onyx</code> process.</li>
-          <li><strong>Fibre inlay</strong> &mdash; concentric continuous-fibre rings inside the outer walls, with alternating or isotropic layer modes.</li>
+          <li><strong>Fibre inlay</strong> &mdash; concentric continuous-fibre rings inside the outer walls, with alternating or isotropic layer modes and an optional <strong>Fibre infill</strong> toggle that lays parallel fibre strands through the interior of the innermost ring.</li>
           <li><strong>Markforged print host</strong> &mdash; tests the printer's <code>/health</code> endpoint, wraps sliced G-code into a <code>.mfp</code> container and uploads it to port 8002.</li>
           <li><strong>Preview</strong> &mdash; colour-coded plastic and fibre paths, line-type legend, travel/retract visibility and print estimates.</li>
         </ul>
@@ -138,11 +138,14 @@
               <tr><td><strong>Minimum corner radius</strong></td><td>Rings with tighter corners are dropped rather than laid.</td></tr>
               <tr><td><strong>Fibre width</strong></td><td>Fibre extrusion width used for flow and infill clearance.</td></tr>
               <tr><td><strong>Infill clearance</strong> / <strong>Fibre speed</strong></td><td>Extra gap to the plastic infill, and the print speed for fibre rings.</td></tr>
+              <tr><td><strong>Fibre infill</strong></td><td>Fill the area enclosed by the innermost ring with parallel continuous-fibre strands along the part's long axis, cutting the plastic infill out of that area on fibre layers. Off by default; enable it to add fibre inside the rings without replacing them.</td></tr>
+              <tr><td><strong>Fibre infill spacing</strong></td><td>Centreline spacing of the fibre infill strands (default 0.9 mm, matching the fibre width). Only editable while Fibre infill is on.</td></tr>
               <tr><td><strong>Features</strong></td><td>Choose which features may receive fibre rings: outer walls, inner walls, internal solid infill, top surface.</td></tr>
             </tbody>
           </table>
         </div>
-        <p>Fibre start and cut sequences are generated for the Mark Two fibre head; the preview shows fibre paths in a dedicated line colour so you can check ring placement before printing.</p>
+        <p>Fibre infill is laid as one continuous serpentine path per layer, emitted with a fibre cut after the strand. The plastic-only layer between alternating fibre layers seals both the rings and the infill.</p>
+        <p>Fibre start and cut sequences are generated for the Mark Two fibre head; the preview shows fibre paths in a dedicated line colour so you can check ring and infill placement before printing.</p>
 
         <h2 id="send">Sending to the printer</h2>
         <p><span class="om">Open<span class="om-mark">Mark</span></span> Slicer talks to the printer's controller over HTTP on port <code>8002</code>. No software needs to be installed on your PC beyond the Slicer.</p>
