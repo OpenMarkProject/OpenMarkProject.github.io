@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenMark Slicer — OpenMark</title>
-<meta name="description" content="OpenMark Slicer: an OrcaSlicer-based desktop slicer for the Markforged Mark Two (Windows and Linux builds) with Onyx and Carbon Fiber profiles, continuous-fibre inlay and direct .mfp upload.">
+<meta name="description" content="OpenMark Slicer: an OpenMarkSlicer-based desktop slicer for the Markforged Mark Two (Windows and Linux builds) with Onyx and Carbon Fiber profiles, continuous-fibre inlay and direct .mfp upload.">
 <meta name="theme-color" content="#080D12">
 <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
@@ -31,7 +31,7 @@
     <div class="wrap">
       <div class="breadcrumb"><a href="index.html">Home</a> / Slicer</div>
       <h1><span class="om">Open<span class="om-mark">Mark</span></span> Slicer</h1>
-      <p class="lead">A desktop slicer for the Markforged Mark Two, derived from OrcaSlicer. It ships with Mark Two machine, material and process profiles, generates continuous-fibre inlay toolpaths, and sends print jobs straight to the printer as <code>.mfp</code> files.</p>
+      <p class="lead">A desktop slicer for the Markforged Mark Two, derived from OpenMarkSlicer. It ships with Mark Two machine, material and process profiles, generates continuous-fibre inlay toolpaths, and sends print jobs straight to the printer as <code>.mfp</code> files.</p>
     </div>
   </section>
 
@@ -50,8 +50,8 @@
 
       <div class="doc-body">
         <h2 id="overview">Overview</h2>
-        <div class="badge-row"><span class="pill">Windows &amp; Linux builds</span><span class="pill">OrcaSlicer-based</span><span class="pill">Direct LAN upload</span></div>
-        <p><span class="om">Open<span class="om-mark">Mark</span></span> Slicer is a branded fork of OrcaSlicer configured for the Mark Two. Public releases include compiled builds for Windows and Linux, with no macOS build. On Windows, setup installs <code>OpenMarkSlicer.exe</code> and an <strong><span class="om">Open<span class="om-mark">Mark</span></span> Slicer</strong> desktop shortcut. Everything runs locally &mdash; no cloud account, no Eiger connection.</p>
+        <div class="badge-row"><span class="pill">Windows &amp; Linux builds</span><span class="pill">OpenMarkSlicer-based</span><span class="pill">Direct LAN upload</span></div>
+        <p><span class="om">Open<span class="om-mark">Mark</span></span> Slicer is a branded fork of OpenMarkSlicer configured for the Mark Two. Public releases include compiled builds for Windows and Linux, with no macOS build. On Windows, setup installs <code>OpenMarkSlicer.exe</code> and an <strong><span class="om">Open<span class="om-mark">Mark</span></span> Slicer</strong> desktop shortcut. Everything runs locally &mdash; no cloud account, no Eiger connection.</p>
         <ul class="checks">
           <li><strong>Mark Two profiles</strong> &mdash; <code>Mark Two 0.4 nozzle</code> machine, <code>Onyx (Markforged)</code> and <code>Carbon Fiber (Markforged)</code> materials, <code>Mark Two 0.20mm Onyx</code> process.</li>
           <li><strong>Fibre inlay</strong> &mdash; concentric continuous-fibre rings inside the outer walls, with alternating or isotropic layer modes and an optional <strong>Fibre infill</strong> toggle that lays parallel fibre strands through the interior of the innermost ring.</li>
@@ -101,7 +101,7 @@
         </div>
         <div class="callout">
           <strong class="title">Upgrading from an earlier Windows build</strong>
-          <p>Older development builds used the executable name <code>orca-slicer.exe</code>. After installing a newer build, launch the app through the <strong><span class="om">Open<span class="om-mark">Mark</span></span> Slicer</strong> shortcut or <code>OpenMarkSlicer.exe</code> and remove any stale shortcut pointing at the old name.</p>
+          <p>Older development builds used the executable name <code>openmark-slicer.exe</code>. After installing a newer build, launch the app through the <strong><span class="om">Open<span class="om-mark">Mark</span></span> Slicer</strong> shortcut or <code>OpenMarkSlicer.exe</code> and remove any stale shortcut pointing at the old name.</p>
         </div>
         <div class="table-wrap">
           <table>
@@ -173,7 +173,7 @@
           <p>The Mark Two's plastic extruder has no conventional part-cooling fan. Warnings such as &ldquo;No cooling fan&rdquo; in the results panel are expected for the Mark Two profile; review them but they do not by themselves prevent printing.</p>
         </details>
         <details>
-          <summary>Windows still launches an old <code>orca-slicer.exe</code></summary>
+          <summary>Windows still launches an old <code>openmark-slicer.exe</code></summary>
           <p>Remove the old desktop/start-menu shortcut and use the <strong><span class="om">Open<span class="om-mark">Mark</span></span> Slicer</strong> shortcut created by the current installer, which targets <code>OpenMarkSlicer.exe</code>. You can also check the install folder for the new executable.</p>
         </details>
       </div>
@@ -205,7 +205,7 @@
         </div>
       </div>
     </div>
-    <div class="fineprint">Markforged and Mark Two are trademarks of Markforged, Inc. <span class="om">Open<span class="om-mark">Mark</span></span> is an independent project and is not affiliated with or endorsed by Markforged. <span class="om">Open<span class="om-mark">Mark</span></span> Slicer is derived from OrcaSlicer (AGPL-3.0); third-party components remain under their respective licenses.</div>
+    <div class="fineprint">Markforged and Mark Two are trademarks of Markforged, Inc. <span class="om">Open<span class="om-mark">Mark</span></span> is an independent project and is not affiliated with or endorsed by Markforged. <span class="om">Open<span class="om-mark">Mark</span></span> Slicer is derived from OpenMarkSlicer (AGPL-3.0); third-party components remain under their respective licenses.</div>
   </div>
 </footer>
 </body>

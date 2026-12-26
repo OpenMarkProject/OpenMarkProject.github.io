@@ -87,11 +87,11 @@
 
         <h2 id="slicer"><span class="om">Open<span class="om-mark">Mark</span></span> Slicer</h2>
         <h3>What is <span class="om">Open<span class="om-mark">Mark</span></span> Slicer based on?</h3>
-        <p>It is derived from OrcaSlicer under the AGPL-3.0, configured for the Markforged Mark Two with Markforged-branded profiles, a continuous-fibre inlay workflow and a Markforged print host. The Windows executable is renamed <code>OpenMarkSlicer.exe</code>; Linux builds are published alongside it.</p>
+        <p>It is derived from OpenMarkSlicer under the AGPL-3.0, configured for the Markforged Mark Two with Markforged-branded profiles, a continuous-fibre inlay workflow and a Markforged print host. The Windows executable is renamed <code>OpenMarkSlicer.exe</code>; Linux builds are published alongside it.</p>
         <h3>The Slicer can't connect to the printer. What should I check?</h3>
         <p>Check the printer address in the Markforged host settings (IP or hostname, no port), make sure the printer is on the same network, and open <code>http://&lt;printer&gt;:8002/health</code> from your PC. The Slicer tests the same endpoint before uploading.</p>
         <h3>Why do I get warnings about a cooling fan?</h3>
-        <p>The Mark Two has no conventional part-cooling fan. OrcaSlicer warns about missing cooling capability on the Mark Two profile; this is expected and does not by itself prevent printing.</p>
+        <p>The Mark Two has no conventional part-cooling fan. OpenMarkSlicer warns about missing cooling capability on the Mark Two profile; this is expected and does not by itself prevent printing.</p>
         <h3>Why are fibre rings missing on some layers?</h3>
         <p>Check the <strong>Fibre</strong> page in the process settings: fibre inlay may be disabled, the layer mode (Alternating vs Isotropic) changes which layers receive fibre, and rings with corners tighter than <em>Minimum corner radius</em> are intentionally dropped. The Preview shows fibre paths in their own line colour. See <a href="slicer.html#fibre">Fibre inlay</a>.</p>
         <h3>Why is there no fibre inside the rings?</h3>
@@ -103,7 +103,7 @@
         <h3>Is <span class="om">Open<span class="om-mark">Mark</span></span> affiliated with Markforged?</h3>
         <p>No. <span class="om">Open<span class="om-mark">Mark</span></span> is an independent project and is not affiliated with, sponsored by, or endorsed by Markforged, Inc. Markforged and Mark Two are trademarks of Markforged, Inc.</p>
         <h3>What are the licensing terms?</h3>
-        <p><span class="om">Open<span class="om-mark">Mark</span></span> Slicer is derived from OrcaSlicer and distributed under the AGPL-3.0; any third-party components remain under their respective licenses. Check the release notes and license files bundled with each release.</p>
+        <p><span class="om">Open<span class="om-mark">Mark</span></span> Slicer is derived from OpenMarkSlicer and distributed under the AGPL-3.0; any third-party components remain under their respective licenses. Check the release notes and license files bundled with each release.</p>
         <h3>How do I stay safe when trying <span class="om">Open<span class="om-mark">Mark</span></span>?</h3>
         <p>Keep a known-good backup image, stay within reach of the power switch and e-stop during the first boot and first print, confirm every motion/heating action on the touch UI, and change any default passwords before putting the printer on an untrusted network.</p>
       </div>
